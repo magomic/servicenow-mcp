@@ -142,6 +142,168 @@ from servicenow_mcp.tools.incident_tools import (
 from servicenow_mcp.tools.incident_tools import (
     get_incident_by_number as get_incident_by_number_tool,
 )
+from servicenow_mcp.tools.itom_tools import (
+    CreateCmdbClassInfoParams,
+    CreateCmdbDataRefreshRuleParams,
+    CreateCmdbDynamicReconciliationRuleParams,
+    CreateCmdbIdentificationRuleParams,
+    CreateCmdbIreDataSourceRuleParams,
+    CreateCmdbMultisourceRecomputeTaskParams,
+    CreateCmdbReconciliationRuleParams,
+    GetCmdbCiParams,
+    GetCmdbClassInfoParams,
+    GetCmdbMultisourceColumnMappingParams,
+    GetCmdbMultisourceRecomputeTaskParams,
+    GetDiscoveryScheduleParams,
+    GetDiscoveryStatusParams,
+    GetMidServerParams,
+    GetMultisourceCmdbStatusParams,
+    ListCmdbCiTablesParams,
+    ListCmdbCisParams,
+    ListCmdbDataRefreshRulesParams,
+    ListCmdbDatasourceLastUpdateParams,
+    ListCmdbDynamicReconciliationRulesParams,
+    ListCmdbIreDataSourceRulesParams,
+    ListCmdbMultisourceDataParams,
+    ListCmdbMultisourceRecomputeTasksParams,
+    ListCmdbMultisourceValueConflictsParams,
+    ListCmdbPrincipalClassesParams,
+    ListCmdbReconciliationRulesParams,
+    ListDiscoveryLogsParams,
+    ListDiscoveryScheduleParams,
+    ListDiscoveryStatusParams,
+    ListItomTableFieldsParams,
+    ListMidServersParams,
+    PostCmdbCiParams,
+    SimulateCmdbIdentificationParams,
+    UpdateCmdbClassInfoParams,
+    UpdateCmdbDataRefreshRuleParams,
+    UpdateCmdbDynamicReconciliationRuleParams,
+    UpdateCmdbIreDataSourceRuleParams,
+    UpdateCmdbReconciliationRuleParams,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_class_info as create_cmdb_class_info_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_data_refresh_rule as create_cmdb_data_refresh_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_dynamic_reconciliation_rule as create_cmdb_dynamic_reconciliation_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_identification_rule as create_cmdb_identification_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_ire_data_source_rule as create_cmdb_ire_data_source_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_multisource_recompute_task as create_cmdb_multisource_recompute_task_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    create_cmdb_reconciliation_rule as create_cmdb_reconciliation_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_cmdb_class_info as get_cmdb_class_info_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_cmdb_multisource_column_mapping as get_cmdb_multisource_column_mapping_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_cmdb_multisource_recompute_task as get_cmdb_multisource_recompute_task_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_multisource_cmdb_status as get_multisource_cmdb_status_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_ci_tables as list_cmdb_ci_tables_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_data_refresh_rules as list_cmdb_data_refresh_rules_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_datasource_last_update as list_cmdb_datasource_last_update_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_dynamic_reconciliation_rules as list_cmdb_dynamic_reconciliation_rules_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_ire_data_source_rules as list_cmdb_ire_data_source_rules_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_multisource_data as list_cmdb_multisource_data_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_multisource_recompute_tasks as list_cmdb_multisource_recompute_tasks_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_multisource_value_conflicts as list_cmdb_multisource_value_conflicts_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_principal_classes as list_cmdb_principal_classes_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_reconciliation_rules as list_cmdb_reconciliation_rules_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_itom_table_fields as list_itom_table_fields_tool,
+)
+from servicenow_mcp.tools.discovery_schedule_tools import (
+    CreateDiscoveryScheduleParams,
+    create_discovery_schedule as create_discovery_schedule_tool,
+)
+from servicenow_mcp.tools.table_read_tools import (
+    GetTableRecordsParams,
+    get_table_records as get_table_records_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    post_cmdb_ci as post_cmdb_ci_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    simulate_cmdb_identification as simulate_cmdb_identification_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    update_cmdb_class_info as update_cmdb_class_info_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    update_cmdb_data_refresh_rule as update_cmdb_data_refresh_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    update_cmdb_dynamic_reconciliation_rule as update_cmdb_dynamic_reconciliation_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    update_cmdb_ire_data_source_rule as update_cmdb_ire_data_source_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    update_cmdb_reconciliation_rule as update_cmdb_reconciliation_rule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_cmdb_ci as get_cmdb_ci_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_discovery_schedule as get_discovery_schedule_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_discovery_status as get_discovery_status_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    get_mid_server as get_mid_server_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_cmdb_cis as list_cmdb_cis_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_discovery_logs as list_discovery_logs_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_discovery_schedules as list_discovery_schedules_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_discovery_status as list_discovery_status_tool,
+)
+from servicenow_mcp.tools.itom_tools import (
+    list_mid_servers as list_mid_servers_tool,
+)
 from servicenow_mcp.tools.knowledge_base import (
     CreateArticleParams,
     CreateKnowledgeBaseParams,
@@ -406,6 +568,327 @@ def get_tool_definitions(
             str,
             "Incident details from ServiceNow",
             "json_dict"
+        ),
+        # ITOM Tools - CMDB
+        "list_cmdb_cis": (
+            list_cmdb_cis_tool,
+            ListCmdbCisParams,
+            Dict[str, Any],
+            "Search/list configuration items in the CMDB base table (cmdb_ci)",
+            "json",
+        ),
+        "get_cmdb_ci": (
+            get_cmdb_ci_tool,
+            GetCmdbCiParams,
+            Dict[str, Any],
+            "Get a single configuration item from the CMDB base table (cmdb_ci)",
+            "json_dict",
+        ),
+        # ITOM Tools - Discovery Schedules
+        "list_discovery_schedules": (
+            list_discovery_schedules_tool,
+            ListDiscoveryScheduleParams,
+            Dict[str, Any],
+            "List Discovery schedules",
+            "json",
+        ),
+        "get_discovery_schedule": (
+            get_discovery_schedule_tool,
+            GetDiscoveryScheduleParams,
+            Dict[str, Any],
+            "Get a single Discovery schedule",
+            "json_dict",
+        ),
+        # ITOM Tools - Discovery Status
+        "list_discovery_status": (
+            list_discovery_status_tool,
+            ListDiscoveryStatusParams,
+            Dict[str, Any],
+            "List Discovery run status records",
+            "json",
+        ),
+        "get_discovery_status": (
+            get_discovery_status_tool,
+            GetDiscoveryStatusParams,
+            Dict[str, Any],
+            "Get a single Discovery run status record",
+            "json_dict",
+        ),
+        # ITOM Tools - Discovery Logs
+        "list_discovery_logs": (
+            list_discovery_logs_tool,
+            ListDiscoveryLogsParams,
+            Dict[str, Any],
+            "List Discovery log entries",
+            "json",
+        ),
+        # ITOM Tools - MID Servers
+        "list_mid_servers": (
+            list_mid_servers_tool,
+            ListMidServersParams,
+            Dict[str, Any],
+            "List MID Servers",
+            "json",
+        ),
+        "get_mid_server": (
+            get_mid_server_tool,
+            GetMidServerParams,
+            Dict[str, Any],
+            "Get a single MID Server",
+            "json_dict",
+        ),
+        # ITOM Tools - Schema Introspection
+        "list_itom_table_fields": (
+            list_itom_table_fields_tool,
+            ListItomTableFieldsParams,
+            Dict[str, Any],
+            "List the available fields on an ITOM or CMDB table (cmdb_ci, "
+            "discovery_schedule, discovery_status, discovery_log, ecc_agent, or any "
+            "table extending cmdb_ci)",
+            "json",
+        ),
+        "create_discovery_schedule": (
+            create_discovery_schedule_tool,
+            CreateDiscoveryScheduleParams,
+            Dict[str, Any],
+            "Create (write) a Discovery schedule with IP address/range/network items; "
+            "create-only, supports dry_run",
+            "json",
+        ),
+        "get_table_records": (
+            get_table_records_tool,
+            GetTableRecordsParams,
+            Dict[str, Any],
+            "Read records (read-only) from an allowlisted table such as sa_pattern "
+            "(Discovery pattern definitions incl. NDL); extend allowlist via MCP_READ_TABLES",
+            "json",
+        ),
+        "list_cmdb_ci_tables": (
+            list_cmdb_ci_tables_tool,
+            ListCmdbCiTablesParams,
+            Dict[str, Any],
+            "List cmdb_ci and every CMDB table that extends it",
+            "json",
+        ),
+        "post_cmdb_ci": (
+            post_cmdb_ci_tool,
+            PostCmdbCiParams,
+            Dict[str, Any],
+            "Update a CMDB configuration item identified by its exact sys_id",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB Identification Rules
+        "create_cmdb_identification_rule": (
+            create_cmdb_identification_rule_tool,
+            CreateCmdbIdentificationRuleParams,
+            Dict[str, Any],
+            "Create a CMDB Identification Rule with its Identifier Entries for a target class",
+            "json_dict",
+        ),
+        "simulate_cmdb_identification": (
+            simulate_cmdb_identification_tool,
+            SimulateCmdbIdentificationParams,
+            Dict[str, Any],
+            "Simulate CI identification for candidate attribute values without committing "
+            "anything (Identification and Reconciliation Engine)",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB Reconciliation Rules
+        "list_cmdb_reconciliation_rules": (
+            list_cmdb_reconciliation_rules_tool,
+            ListCmdbReconciliationRulesParams,
+            Dict[str, Any],
+            "List/search CMDB Reconciliation Rules (which data source may write which "
+            "class attributes, and at what priority)",
+            "json",
+        ),
+        "create_cmdb_reconciliation_rule": (
+            create_cmdb_reconciliation_rule_tool,
+            CreateCmdbReconciliationRuleParams,
+            Dict[str, Any],
+            "Create one or more CMDB Reconciliation Rule rows (class+attributes+source+"
+            "priority) forming a data-source priority ladder",
+            "json_dict",
+        ),
+        "update_cmdb_reconciliation_rule": (
+            update_cmdb_reconciliation_rule_tool,
+            UpdateCmdbReconciliationRuleParams,
+            Dict[str, Any],
+            "Update a single CMDB Reconciliation Rule row's priority/active/condition/"
+            "null_update by sys_id",
+            "json_dict",
+        ),
+        "list_cmdb_datasource_last_update": (
+            list_cmdb_datasource_last_update_tool,
+            ListCmdbDatasourceLastUpdateParams,
+            Dict[str, Any],
+            "List CMDB Data Source History records (cmdb_datasource_last_update) to "
+            "verify which source's writes are winning for a class+attribute",
+            "json",
+        ),
+        # ITOM Tools - CMDB Data Refresh Rules
+        "list_cmdb_data_refresh_rules": (
+            list_cmdb_data_refresh_rules_tool,
+            ListCmdbDataRefreshRulesParams,
+            Dict[str, Any],
+            "List/search CMDB Data Refresh Rules (how many days a class+source's "
+            "silence is tolerated before lower-priority sources are let through)",
+            "json",
+        ),
+        "create_cmdb_data_refresh_rule": (
+            create_cmdb_data_refresh_rule_tool,
+            CreateCmdbDataRefreshRuleParams,
+            Dict[str, Any],
+            "Create a CMDB Data Refresh Rule row (class+source+tolerance window in days) "
+            "on top of an existing Reconciliation Rule priority ladder",
+            "json_dict",
+        ),
+        "update_cmdb_data_refresh_rule": (
+            update_cmdb_data_refresh_rule_tool,
+            UpdateCmdbDataRefreshRuleParams,
+            Dict[str, Any],
+            "Update a single CMDB Data Refresh Rule row's duration_days/active by sys_id",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB IRE Data Source Rules
+        "list_cmdb_ire_data_source_rules": (
+            list_cmdb_ire_data_source_rules_tool,
+            ListCmdbIreDataSourceRulesParams,
+            Dict[str, Any],
+            "List/search CMDB IRE Data Source Rules (which data sources are blocked from "
+            "inserting new CIs into a class)",
+            "json",
+        ),
+        "create_cmdb_ire_data_source_rule": (
+            create_cmdb_ire_data_source_rule_tool,
+            CreateCmdbIreDataSourceRuleParams,
+            Dict[str, Any],
+            "Create a CMDB IRE Data Source Rule row (class+source+insert_not_allowed) to "
+            "block a source from inserting new CIs into a class",
+            "json_dict",
+        ),
+        "update_cmdb_ire_data_source_rule": (
+            update_cmdb_ire_data_source_rule_tool,
+            UpdateCmdbIreDataSourceRuleParams,
+            Dict[str, Any],
+            "Update a single CMDB IRE Data Source Rule row's insert_not_allowed/active by sys_id",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB Class Manager Basics
+        "get_cmdb_class_info": (
+            get_cmdb_class_info_tool,
+            GetCmdbClassInfoParams,
+            Dict[str, Any],
+            "Get the CMDB Class Manager Basic Info row for a class (principal_class, "
+            "managed_by_group, default_model, description)",
+            "json_dict",
+        ),
+        "list_cmdb_principal_classes": (
+            list_cmdb_principal_classes_tool,
+            ListCmdbPrincipalClassesParams,
+            Dict[str, Any],
+            "List CMDB classes flagged as Principal Class — governance audit of what "
+            "appears in ITSM Configuration Item pickers",
+            "json",
+        ),
+        "create_cmdb_class_info": (
+            create_cmdb_class_info_tool,
+            CreateCmdbClassInfoParams,
+            Dict[str, Any],
+            "Create a CMDB Class Manager Basic Info row for a class not yet covered",
+            "json_dict",
+        ),
+        "update_cmdb_class_info": (
+            update_cmdb_class_info_tool,
+            UpdateCmdbClassInfoParams,
+            Dict[str, Any],
+            "Update a single CMDB Class Manager Basic Info row's principal_class/"
+            "managed_by_group/default_model/description by sys_id",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB Multisource Recompute
+        "list_cmdb_multisource_recompute_tasks": (
+            list_cmdb_multisource_recompute_tasks_tool,
+            ListCmdbMultisourceRecomputeTasksParams,
+            Dict[str, Any],
+            "List CMDB Multisource Recompute Tasks (cmdb_multisource_recomp_task) — "
+            "the CI Class Manager 'Recompute' queue",
+            "json",
+        ),
+        "get_cmdb_multisource_recompute_task": (
+            get_cmdb_multisource_recompute_task_tool,
+            GetCmdbMultisourceRecomputeTaskParams,
+            Dict[str, Any],
+            "Get a CMDB Multisource Recompute Task by sys_id, with a per-CI "
+            "ready/processed/skipped status breakdown",
+            "json_dict",
+        ),
+        "create_cmdb_multisource_recompute_task": (
+            create_cmdb_multisource_recompute_task_tool,
+            CreateCmdbMultisourceRecomputeTaskParams,
+            Dict[str, Any],
+            "Trigger a CMDB Multisource Recompute Task for a class, applying current "
+            "reconciliation/data-refresh/IRE rules to CIs that already exist",
+            "json_dict",
+        ),
+        # ITOM Tools - Multisource CMDB Status
+        "get_multisource_cmdb_status": (
+            get_multisource_cmdb_status_tool,
+            GetMultisourceCmdbStatusParams,
+            Dict[str, Any],
+            "Check whether Multisource CMDB (CMDB 360) is enabled — a prerequisite for "
+            "Dynamic Reconciliation Rules to have any effect",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB Dynamic Reconciliation Rules
+        "list_cmdb_dynamic_reconciliation_rules": (
+            list_cmdb_dynamic_reconciliation_rules_tool,
+            ListCmdbDynamicReconciliationRulesParams,
+            Dict[str, Any],
+            "List/search CMDB Dynamic Reconciliation Rules (data-driven value selection "
+            "from Multisource CMDB data, by class+attribute)",
+            "json",
+        ),
+        "create_cmdb_dynamic_reconciliation_rule": (
+            create_cmdb_dynamic_reconciliation_rule_tool,
+            CreateCmdbDynamicReconciliationRuleParams,
+            Dict[str, Any],
+            "Create a CMDB Dynamic Reconciliation Rule (rule_type: first/most/last "
+            "reported or largest/smallest value) for a class+attribute(s)",
+            "json_dict",
+        ),
+        "update_cmdb_dynamic_reconciliation_rule": (
+            update_cmdb_dynamic_reconciliation_rule_tool,
+            UpdateCmdbDynamicReconciliationRuleParams,
+            Dict[str, Any],
+            "Update a single CMDB Dynamic Reconciliation Rule's rule_type/active/"
+            "condition/name by sys_id",
+            "json_dict",
+        ),
+        # ITOM Tools - CMDB Multisource Data
+        "get_cmdb_multisource_column_mapping": (
+            get_cmdb_multisource_column_mapping_tool,
+            GetCmdbMultisourceColumnMappingParams,
+            Dict[str, Any],
+            "Get the attribute -> cmdb_multisource_data column mapping for a class, "
+            "merged across its class hierarchy",
+            "json_dict",
+        ),
+        "list_cmdb_multisource_data": (
+            list_cmdb_multisource_data_tool,
+            ListCmdbMultisourceDataParams,
+            Dict[str, Any],
+            "List CMDB 360 (Multisource) data for a CI/class (cmdb_multisource_data), "
+            "decoded into real attribute names where a mapping is known",
+            "json",
+        ),
+        "list_cmdb_multisource_value_conflicts": (
+            list_cmdb_multisource_value_conflicts_tool,
+            ListCmdbMultisourceValueConflictsParams,
+            Dict[str, Any],
+            "Find attributes where different data sources report different values "
+            "for one CI (cmdb_multisource_data)",
+            "json",
         ),
         # Catalog Tools
         "list_catalog_items": (

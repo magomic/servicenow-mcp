@@ -130,6 +130,63 @@ agile_management:
   - update_project
   - list_projects
 
+itom:
+  # CMDB (cmdb_ci + extending tables)
+  - list_cmdb_cis
+  - get_cmdb_ci
+  - post_cmdb_ci
+  # Discovery Schedules
+  - list_discovery_schedules
+  - get_discovery_schedule
+  # Discovery Status
+  - list_discovery_status
+  - get_discovery_status
+  # Discovery Logs
+  - list_discovery_logs
+  # MID Servers
+  - list_mid_servers
+  - get_mid_server
+  # Schema Introspection
+  - list_itom_table_fields
+  - get_table_records
+  - create_discovery_schedule
+  - list_cmdb_ci_tables
+  # CMDB Identification Rules
+  - create_cmdb_identification_rule
+  - simulate_cmdb_identification
+  # CMDB Reconciliation Rules
+  - list_cmdb_reconciliation_rules
+  - create_cmdb_reconciliation_rule
+  - update_cmdb_reconciliation_rule
+  - list_cmdb_datasource_last_update
+  # CMDB Data Refresh Rules
+  - list_cmdb_data_refresh_rules
+  - create_cmdb_data_refresh_rule
+  - update_cmdb_data_refresh_rule
+  # CMDB IRE Data Source Rules
+  - list_cmdb_ire_data_source_rules
+  - create_cmdb_ire_data_source_rule
+  - update_cmdb_ire_data_source_rule
+  # CMDB Class Manager Basics
+  - get_cmdb_class_info
+  - list_cmdb_principal_classes
+  - create_cmdb_class_info
+  - update_cmdb_class_info
+  # CMDB Multisource Recompute
+  - list_cmdb_multisource_recompute_tasks
+  - get_cmdb_multisource_recompute_task
+  - create_cmdb_multisource_recompute_task
+  # Multisource CMDB Status
+  - get_multisource_cmdb_status
+  # CMDB Dynamic Reconciliation Rules
+  - list_cmdb_dynamic_reconciliation_rules
+  - create_cmdb_dynamic_reconciliation_rule
+  - update_cmdb_dynamic_reconciliation_rule
+  # CMDB Multisource Data
+  - get_cmdb_multisource_column_mapping
+  - list_cmdb_multisource_data
+  - list_cmdb_multisource_value_conflicts
+
 system_administrator:
   # User Management
   - create_user
@@ -154,6 +211,47 @@ full:
   - resolve_incident
   - list_incidents
   - get_incident_by_number
+  # ITOM (CMDB / Discovery / MID Server)
+  - list_cmdb_cis
+  - get_cmdb_ci
+  - post_cmdb_ci
+  - list_discovery_schedules
+  - get_discovery_schedule
+  - list_discovery_status
+  - get_discovery_status
+  - list_discovery_logs
+  - list_mid_servers
+  - get_mid_server
+  - list_itom_table_fields
+  - get_table_records
+  - create_discovery_schedule
+  - list_cmdb_ci_tables
+  - create_cmdb_identification_rule
+  - simulate_cmdb_identification
+  - list_cmdb_reconciliation_rules
+  - create_cmdb_reconciliation_rule
+  - update_cmdb_reconciliation_rule
+  - list_cmdb_datasource_last_update
+  - list_cmdb_data_refresh_rules
+  - create_cmdb_data_refresh_rule
+  - update_cmdb_data_refresh_rule
+  - list_cmdb_ire_data_source_rules
+  - create_cmdb_ire_data_source_rule
+  - update_cmdb_ire_data_source_rule
+  - get_cmdb_class_info
+  - list_cmdb_principal_classes
+  - create_cmdb_class_info
+  - update_cmdb_class_info
+  - list_cmdb_multisource_recompute_tasks
+  - get_cmdb_multisource_recompute_task
+  - create_cmdb_multisource_recompute_task
+  - get_multisource_cmdb_status
+  - list_cmdb_dynamic_reconciliation_rules
+  - create_cmdb_dynamic_reconciliation_rule
+  - update_cmdb_dynamic_reconciliation_rule
+  - get_cmdb_multisource_column_mapping
+  - list_cmdb_multisource_data
+  - list_cmdb_multisource_value_conflicts
   # Catalog (Core)
   - list_catalogs
   - list_catalog_items

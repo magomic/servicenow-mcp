@@ -20,6 +20,7 @@ This project implements an MCP server that enables Claude to connect to ServiceN
 - Execute ServiceNow scripts and workflows
 - Access and query the ServiceNow Service Catalog
 - Analyze and optimize the ServiceNow Service Catalog
+- Search and update the CMDB (any class table), manage CMDB Identification Rules and simulate identification, and query Discovery schedules, status, logs, and MID Servers (ITOM)
 - Debug mode for troubleshooting
 - Support for both stdio and Server-Sent Events (SSE) communication
 
@@ -157,6 +158,7 @@ The default `config/tool_packages.yaml` includes the following role-based packag
 -   `platform_developer`: Tools for server-side scripting (Script Includes), workflow development, and deployment (Changesets).
 -   `system_administrator`: Tools for user/group management and viewing system logs.
 -   `agile_management`: Tools for managing user stories, epics, scrum tasks, and projects.
+-   `itom`: Mostly read-only tools for CMDB search, CMDB Identification Rules (create + simulate), and Discovery schedules/status/logs/MID Servers.
 -   `full`: Includes all available tools (default).
 -   `none`: Includes no tools (except `list_tool_packages`).
 
@@ -277,6 +279,25 @@ The default `config/tool_packages.yaml` includes the following role-based packag
 7. **add_group_members** - Add members to a group in ServiceNow
 8. **remove_group_members** - Remove members from a group in ServiceNow
 9. **list_groups** - List groups with filtering options
+
+#### ITOM Tools
+
+See [docs/itom_management.md](docs/itom_management.md) for full parameter details.
+
+1. **list_cmdb_cis** - Search configuration items in the CMDB base table (`cmdb_ci`)
+2. **get_cmdb_ci** - Get a single configuration item, optionally from a specific CMDB subtype table
+3. **post_cmdb_ci** - Update a single configuration item by its exact sys_id (write)
+4. **list_cmdb_ci_tables** - List `cmdb_ci` and every table that extends it
+5. **list_discovery_schedules** - List Discovery schedules
+6. **get_discovery_schedule** - Get a single Discovery schedule
+7. **list_discovery_status** - List Discovery run status records
+8. **get_discovery_status** - Get a single Discovery run status record
+9. **list_discovery_logs** - List Discovery log entries
+10. **list_mid_servers** - List MID Servers
+11. **get_mid_server** - Get a single MID Server
+12. **list_itom_table_fields** - List the real fields on an ITOM/CMDB table (for `get_cmdb_ci`'s `field` and `post_cmdb_ci`'s `fields` parameters)
+13. **create_cmdb_identification_rule** - Create a CMDB Identification Rule with its Identifier Entries (write)
+14. **simulate_cmdb_identification** - Simulate CI identification for candidate values without committing anything (Identification and Reconciliation Engine)
 
 #### UI Policy Tools
 
@@ -415,6 +436,19 @@ Below are some example natural language queries you can use with Claude to inter
 - "Add a file to changeset 'sys_update_set_123'"
 - "Show me all changes in changeset 'sys_update_set_123'"
 
+#### ITOM Examples
+- "Search the CMDB for configuration items with 'sql' in the name"
+- "List all servers (cmdb_ci_server) that are non-operational"
+- "Which CMDB tables/classes exist?"
+- "Show me the OS/CPU details for CI 'enas' as a Linux Server"
+- "Set the comments field on CI &lt;sys_id&gt; to 'Scheduled for decommission'"
+- "What Discovery schedules are currently active?"
+- "Show me the most recent Discovery runs and their state"
+- "Show me the Discovery log entries for run DSTAT0001"
+- "List all MID Servers and their status"
+- "Create an Identification Rule for cmdb_ci_linux_server based on serial_number"
+- "Simulate identifying a cmdb_ci_linux_server with name=web01 and serial_number=ABC123"
+
 #### Knowledge Base Examples
 - "Create a new knowledge base for the IT department"
 - "List all knowledge bases in the organization"
@@ -489,6 +523,7 @@ Additional documentation is available in the `docs` directory:
 - [Change Management](docs/change_management.md) - Detailed information about the Change Management tools
 - [Workflow Management](docs/workflow_management.md) - Detailed information about the Workflow Management tools
 - [Changeset Management](docs/changeset_management.md) - Detailed information about the Changeset Management tools
+- [ITOM](docs/itom_management.md) - Detailed information about the CMDB, Discovery, and MID Server tools
 
 ### Troubleshooting
 
