@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Type, TypeVar
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -255,7 +256,7 @@ def create_story(
     url = f"{instance_url}/api/now/table/rm_story"
     
     try:
-        response = requests.post(url, json=data, headers=headers)
+        response = http_request(auth_manager, "POST", url, json=data, headers=headers)
         response.raise_for_status()
         
         result = response.json()
@@ -348,7 +349,7 @@ def update_story(
     url = f"{instance_url}/api/now/table/rm_story/{validated_params.story_id}"
     
     try:
-        response = requests.put(url, json=data, headers=headers)
+        response = http_request(auth_manager, "PUT", url, json=data, headers=headers)
         response.raise_for_status()
         
         result = response.json()
@@ -444,7 +445,7 @@ def list_stories(
     }
     
     try:
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         result = response.json()
@@ -535,7 +536,7 @@ def list_story_dependencies(
     }
     
     try:
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         result = response.json()
@@ -614,7 +615,7 @@ def create_story_dependency(
     url = f"{instance_url}/api/now/table/m2m_story_dependencies"
     
     try:
-        response = requests.post(url, json=data, headers=headers)
+        response = http_request(auth_manager, "POST", url, json=data, headers=headers)
         response.raise_for_status()
         
         result = response.json()    
@@ -677,7 +678,7 @@ def delete_story_dependency(
     url = f"{instance_url}/api/now/table/m2m_story_dependencies/{validated_params.dependency_id}"
     
     try:
-        response = requests.delete(url, headers=headers)
+        response = http_request(auth_manager, "DELETE", url, headers=headers)
         response.raise_for_status()
         
         return {

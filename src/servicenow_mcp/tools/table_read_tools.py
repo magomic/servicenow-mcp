@@ -12,6 +12,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -95,7 +96,7 @@ def get_table_records(
         query_params["sysparm_fields"] = ",".join(params.fields)
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/{params.table}",
             params=query_params,
             headers=auth_manager.get_headers(),

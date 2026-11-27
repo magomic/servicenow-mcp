@@ -5,6 +5,7 @@ Authentication manager for the ServiceNow MCP server.
 import base64
 import logging
 import os
+import time
 from typing import Dict, Optional
 
 import requests
@@ -14,6 +15,23 @@ from servicenow_mcp.utils.config import AuthConfig, AuthType
 
 
 logger = logging.getLogger(__name__)
+
+# Renew an OAuth token this many seconds before ServiceNow says it expires.
+TOKEN_REFRESH_MARGIN_SECONDS = 60
+
+# Fields of a token response that must never appear in logs.
+_SECRET_TOKEN_FIELDS = ("access_token", "refresh_token")
+
+
+def _redacted_body(response: requests.Response) -> str:
+    """Return the token response body for DEBUG logging, with secrets masked."""
+    try:
+        data = response.json()
+    except ValueError:
+        return f"<non-JSON body, {len(response.content or b'')} bytes>"
+    if isinstance(data, dict):
+        data = {k: ("***" if k in _SECRET_TOKEN_FIELDS else v) for k, v in data.items()}
+    return str(data)
 
 
 class AuthManager:
@@ -36,7 +54,41 @@ class AuthManager:
         self.instance_url = instance_url
         self.token: Optional[str] = None
         self.token_type: Optional[str] = None
-    
+        # time.monotonic() value at which the token should be renewed;
+        # None means "unknown" (no expires_in received) -> only renewed on 401.
+        self.token_expires_at: Optional[float] = None
+
+    def invalidate_token(self) -> None:
+        """
+        Forget the cached OAuth token.
+
+        The next call to get_headers() fetches a new token. Used by
+        servicenow_mcp.utils.http.request() after a 401 response.
+        """
+        self.token = None
+        self.token_type = None
+        self.token_expires_at = None
+
+    def _token_needs_refresh(self) -> bool:
+        """True if there is no token or it expires within the safety margin."""
+        if not self.token:
+            return True
+        if self.token_expires_at is None:
+            return False
+        return time.monotonic() >= self.token_expires_at
+
+    def _store_token(self, token_data: Dict) -> None:
+        """Store access token, type and (if provided) expiry from a token response."""
+        self.token = token_data.get("access_token")
+        self.token_type = token_data.get("token_type", "Bearer")
+        try:
+            expires_in = float(token_data.get("expires_in"))
+        except (TypeError, ValueError):
+            self.token_expires_at = None
+        else:
+            margin = min(TOKEN_REFRESH_MARGIN_SECONDS, expires_in / 2)
+            self.token_expires_at = time.monotonic() + expires_in - margin
+
     def get_headers(self) -> Dict[str, str]:
         """
         Get the authentication headers for API requests.
@@ -58,7 +110,7 @@ class AuthManager:
             headers["Authorization"] = f"Basic {encoded}"
         
         elif self.config.type == AuthType.OAUTH:
-            if not self.token:
+            if self._token_needs_refresh():
                 self._get_oauth_token()
             
             headers["Authorization"] = f"{self.token_type} {self.token}"
@@ -110,12 +162,11 @@ class AuthManager:
         response = requests.post(token_url, headers=headers, data=data_client_credentials)
         
         logger.info(f"client_credentials response status: {response.status_code}")
-        logger.info(f"client_credentials response body: {response.text}")
-        
+        if logger.isEnabledFor(logging.DEBUG):
+            logger.debug(f"client_credentials response body: {_redacted_body(response)}")
+
         if response.status_code == 200:
-            token_data = response.json()
-            self.token = token_data.get("access_token")
-            self.token_type = token_data.get("token_type", "Bearer")
+            self._store_token(response.json())
             return
 
         # Try password grant if client_credentials failed
@@ -130,12 +181,11 @@ class AuthManager:
             response = requests.post(token_url, headers=headers, data=data_password)
             
             logger.info(f"password grant response status: {response.status_code}")
-            logger.info(f"password grant response body: {response.text}")
-            
+            if logger.isEnabledFor(logging.DEBUG):
+                logger.debug(f"password grant response body: {_redacted_body(response)}")
+
             if response.status_code == 200:
-                token_data = response.json()
-                self.token = token_data.get("access_token")
-                self.token_type = token_data.get("token_type", "Bearer")
+                self._store_token(response.json())
                 return
 
         raise ValueError("Failed to get OAuth token using both client_credentials and password grants.")

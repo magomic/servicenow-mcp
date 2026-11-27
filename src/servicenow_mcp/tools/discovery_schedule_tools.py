@@ -13,6 +13,7 @@ import logging
 from typing import Any, Dict, List, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -53,7 +54,7 @@ class CreateDiscoveryScheduleParams(BaseModel):
 
 
 def _post(config: ServerConfig, auth_manager: AuthManager, table: str, body: Dict[str, Any]) -> Dict[str, Any]:
-    response = requests.post(
+    response = http_request(auth_manager, "POST",
         f"{config.api_url}/table/{table}",
         params={"sysparm_input_display_value": "true", "sysparm_exclude_reference_link": "true"},
         json=body,
@@ -67,7 +68,7 @@ def _post(config: ServerConfig, auth_manager: AuthManager, table: str, body: Dic
 def _fields(config: ServerConfig, auth_manager: AuthManager, table: str) -> List[str]:
     if table in _FIELD_CACHE:
         return _FIELD_CACHE[table]
-    response = requests.get(
+    response = http_request(auth_manager, "GET",
         f"{config.api_url}/table/sys_dictionary",
         params={"sysparm_query": f"name={table}^elementISNOTEMPTY", "sysparm_fields": "element", "sysparm_limit": 300},
         headers=auth_manager.get_headers(),
@@ -107,7 +108,7 @@ def create_discovery_schedule(
     """Create a Discovery schedule and its IP range items (create-only)."""
     # refuse duplicates
     try:
-        check = requests.get(
+        check = http_request(auth_manager, "GET",
             f"{config.api_url}/table/discovery_schedule",
             params={"sysparm_query": f"name={params.name}", "sysparm_fields": "sys_id", "sysparm_limit": 1},
             headers=auth_manager.get_headers(),

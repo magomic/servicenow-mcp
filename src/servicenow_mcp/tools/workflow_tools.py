@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Type, TypeVar, Union
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -231,7 +232,7 @@ def list_workflows(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow"
         
-        response = requests.get(url, headers=headers, params=query_params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=query_params)
         response.raise_for_status()
         
         result = response.json()
@@ -282,7 +283,7 @@ def get_workflow_details(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow/{workflow_id}"
         
-        response = requests.get(url, headers=headers)
+        response = http_request(auth_manager, "GET", url, headers=headers)
         response.raise_for_status()
         
         result = response.json()
@@ -339,7 +340,7 @@ def list_workflow_versions(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow_version"
         
-        response = requests.get(url, headers=headers, params=query_params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=query_params)
         response.raise_for_status()
         
         result = response.json()
@@ -400,7 +401,7 @@ def get_workflow_activities(
                 "sysparm_orderby": "version DESC",
             }
             
-            version_response = requests.get(version_url, headers=headers, params=version_params)
+            version_response = http_request(auth_manager, "GET", version_url, headers=headers, params=version_params)
             version_response.raise_for_status()
             
             version_result = version_response.json()
@@ -429,7 +430,7 @@ def get_workflow_activities(
             "sysparm_orderby": "order",
         }
         
-        activities_response = requests.get(activities_url, headers=headers, params=activities_params)
+        activities_response = http_request(auth_manager, "GET", activities_url, headers=headers, params=activities_params)
         activities_response.raise_for_status()
         
         activities_result = activities_response.json()
@@ -500,7 +501,7 @@ def create_workflow(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow"
         
-        response = requests.post(url, headers=headers, json=data)
+        response = http_request(auth_manager, "POST", url, headers=headers, json=data)
         response.raise_for_status()
         
         result = response.json()
@@ -573,7 +574,7 @@ def update_workflow(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow/{workflow_id}"
         
-        response = requests.patch(url, headers=headers, json=data)
+        response = http_request(auth_manager, "PATCH", url, headers=headers, json=data)
         response.raise_for_status()
         
         result = response.json()
@@ -629,7 +630,7 @@ def activate_workflow(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow/{workflow_id}"
         
-        response = requests.patch(url, headers=headers, json=data)
+        response = http_request(auth_manager, "PATCH", url, headers=headers, json=data)
         response.raise_for_status()
         
         result = response.json()
@@ -685,7 +686,7 @@ def deactivate_workflow(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow/{workflow_id}"
         
-        response = requests.patch(url, headers=headers, json=data)
+        response = http_request(auth_manager, "PATCH", url, headers=headers, json=data)
         response.raise_for_status()
         
         result = response.json()
@@ -757,7 +758,7 @@ def add_workflow_activity(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_activity"
         
-        response = requests.post(url, headers=headers, json=data)
+        response = http_request(auth_manager, "POST", url, headers=headers, json=data)
         response.raise_for_status()
         
         result = response.json()
@@ -824,7 +825,7 @@ def update_workflow_activity(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_activity/{activity_id}"
         
-        response = requests.patch(url, headers=headers, json=data)
+        response = http_request(auth_manager, "PATCH", url, headers=headers, json=data)
         response.raise_for_status()
         
         result = response.json()
@@ -875,7 +876,7 @@ def delete_workflow_activity(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_activity/{activity_id}"
         
-        response = requests.delete(url, headers=headers)
+        response = http_request(auth_manager, "DELETE", url, headers=headers)
         response.raise_for_status()
         
         return {
@@ -937,7 +938,7 @@ def reorder_workflow_activities(
             data = {"order": new_order}
             
             try:
-                response = requests.patch(url, headers=headers, json=data)
+                response = http_request(auth_manager, "PATCH", url, headers=headers, json=data)
                 response.raise_for_status()
                 
                 results.append({
@@ -998,7 +999,7 @@ def delete_workflow(
         headers = auth_manager.get_headers()
         url = f"{server_config.instance_url}/api/now/table/wf_workflow/{workflow_id}"
         
-        response = requests.delete(url, headers=headers)
+        response = http_request(auth_manager, "DELETE", url, headers=headers)
         response.raise_for_status()
         
         return {

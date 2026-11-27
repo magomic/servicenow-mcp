@@ -8,6 +8,7 @@ import logging
 from typing import Any, Dict, List, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -126,7 +127,7 @@ def create_catalog_item_variable(
 
     # Make request
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -188,7 +189,7 @@ def list_catalog_item_variables(
 
     # Make request
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -264,7 +265,7 @@ def update_catalog_item_variable(
 
     # Make request
     try:
-        response = requests.patch(
+        response = http_request(auth_manager, "PATCH",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),

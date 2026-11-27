@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Type, TypeVar
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -223,7 +224,7 @@ def create_epic(
     url = f"{instance_url}/api/now/table/rm_epic"
     
     try:
-        response = requests.post(url, json=data, headers=headers)
+        response = http_request(auth_manager, "POST", url, json=data, headers=headers)
         response.raise_for_status()
         
         result = response.json()
@@ -308,7 +309,7 @@ def update_epic(
     url = f"{instance_url}/api/now/table/rm_epic/{validated_params.epic_id}"
     
     try:
-        response = requests.put(url, json=data, headers=headers)
+        response = http_request(auth_manager, "PUT", url, json=data, headers=headers)
         response.raise_for_status()
         
         result = response.json()
@@ -404,7 +405,7 @@ def list_epics(
     }
     
     try:
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         result = response.json()

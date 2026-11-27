@@ -8,6 +8,7 @@ import logging
 from typing import Optional, List
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -136,7 +137,7 @@ def create_incident(
 
     # Make request
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -192,7 +193,7 @@ def update_incident(
                 "sysparm_limit": 1,
             }
 
-            response = requests.get(
+            response = http_request(auth_manager, "GET",
                 query_url,
                 params=query_params,
                 headers=auth_manager.get_headers(),
@@ -249,7 +250,7 @@ def update_incident(
 
     # Make request
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -305,7 +306,7 @@ def add_comment(
                 "sysparm_limit": 1,
             }
 
-            response = requests.get(
+            response = http_request(auth_manager, "GET",
                 query_url,
                 params=query_params,
                 headers=auth_manager.get_headers(),
@@ -340,7 +341,7 @@ def add_comment(
 
     # Make request
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -396,7 +397,7 @@ def resolve_incident(
                 "sysparm_limit": 1,
             }
 
-            response = requests.get(
+            response = http_request(auth_manager, "GET",
                 query_url,
                 params=query_params,
                 headers=auth_manager.get_headers(),
@@ -431,7 +432,7 @@ def resolve_incident(
 
     # Make request
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -498,7 +499,7 @@ def list_incidents(
     
     # Make request
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -573,7 +574,7 @@ def get_incident_by_number(
 
     # Make request
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),

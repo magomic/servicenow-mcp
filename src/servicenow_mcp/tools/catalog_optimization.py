@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -180,7 +181,7 @@ def update_catalog_item(
         headers = auth_manager.get_headers()
         headers["Content-Type"] = "application/json"
         
-        response = requests.patch(url, headers=headers, json=body)
+        response = http_request(auth_manager, "PATCH", url, headers=headers, json=body)
         response.raise_for_status()
         
         return {
@@ -227,7 +228,7 @@ def _get_inactive_items(
             "sysparm_limit": "50",
         }
         
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         return response.json()["result"]
@@ -266,7 +267,7 @@ def _get_low_usage_items(
             "sysparm_limit": "50",
         }
         
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         # In a real implementation, we would query the request table to get actual usage data
@@ -316,7 +317,7 @@ def _get_high_abandonment_items(
             "sysparm_limit": "50",
         }
         
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         # In a real implementation, we would query the request table to get actual abandonment data
@@ -372,7 +373,7 @@ def _get_slow_fulfillment_items(
             "sysparm_limit": "50",
         }
         
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         # In a real implementation, we would query the request table to get actual fulfillment data
@@ -428,7 +429,7 @@ def _get_poor_description_items(
             "sysparm_limit": "50",
         }
         
-        response = requests.get(url, headers=headers, params=params)
+        response = http_request(auth_manager, "GET", url, headers=headers, params=params)
         response.raise_for_status()
         
         items = response.json()["result"]

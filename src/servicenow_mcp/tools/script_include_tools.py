@@ -8,6 +8,7 @@ import logging
 from typing import Any, Dict, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -117,7 +118,7 @@ def list_script_includes(
         # Make the request
         headers = auth_manager.get_headers()
         
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             url,
             params=query_params,
             headers=headers,
@@ -201,7 +202,7 @@ def get_script_include(
         # Make the request
         headers = auth_manager.get_headers()
         
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             url,
             params=query_params,
             headers=headers,
@@ -296,7 +297,7 @@ def create_script_include(
     headers = auth_manager.get_headers()
     
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             url,
             json=body,
             headers=headers,
@@ -395,7 +396,7 @@ def update_script_include(
     headers = auth_manager.get_headers()
     
     try:
-        response = requests.patch(
+        response = http_request(auth_manager, "PATCH",
             url,
             json=body,
             headers=headers,
@@ -465,7 +466,7 @@ def delete_script_include(
     headers = auth_manager.get_headers()
     
     try:
-        response = requests.delete(
+        response = http_request(auth_manager, "DELETE",
             url,
             headers=headers,
             timeout=30,

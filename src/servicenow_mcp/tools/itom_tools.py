@@ -66,6 +66,7 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List, Literal, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -140,7 +141,7 @@ def _get_discovery_source_choices(config: ServerConfig, auth_manager: AuthManage
     if _DISCOVERY_SOURCE_CHOICES_CACHE:
         return _DISCOVERY_SOURCE_CHOICES_CACHE
 
-    response = requests.get(
+    response = http_request(auth_manager, "GET",
         f"{config.api_url}/table/sys_choice",
         params={
             "sysparm_query": "name=cmdb_ci^element=discovery_source^inactive=false^ORDERBYvalue",
@@ -176,7 +177,7 @@ def _get_table_fields(
         return _TABLE_FIELDS_CACHE[table]
 
     url = f"{config.api_url}/table/sys_dictionary"
-    response = requests.get(
+    response = http_request(auth_manager, "GET",
         url,
         params={
             "sysparm_query": f"name={table}^active=true^elementISNOTEMPTY^ORDERBYelement",
@@ -228,7 +229,7 @@ def _get_cmdb_ci_tables(
     headers = auth_manager.get_headers()
 
     def _fetch(query: str) -> List[Dict[str, Any]]:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             url,
             params={
                 "sysparm_query": query,
@@ -426,7 +427,7 @@ def _resolve_record(
     """
     if _is_sys_id(identifier):
         url = f"{config.api_url}/table/{table}/{identifier}"
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             url,
             params={"sysparm_display_value": "true", "sysparm_exclude_reference_link": "true"},
             headers=auth_manager.get_headers(),
@@ -438,7 +439,7 @@ def _resolve_record(
         return response.json().get("result")
 
     url = f"{config.api_url}/table/{table}"
-    response = requests.get(
+    response = http_request(auth_manager, "GET",
         url,
         params={
             "sysparm_query": "^OR".join(f"{field}={identifier}" for field in match_fields),
@@ -608,7 +609,7 @@ def list_cmdb_cis(
         query_params["sysparm_query"] = "^".join(filters)
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -823,7 +824,7 @@ def post_cmdb_ci(
     api_url = f"{config.api_url}/table/{table}/{params.sys_id}"
 
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             api_url,
             json=params.fields,
             headers=auth_manager.get_headers(),
@@ -967,7 +968,7 @@ def create_cmdb_identification_rule(
     rule_name = params.name or f"{params.table} Rule"
 
     try:
-        rule_response = requests.post(
+        rule_response = http_request(auth_manager, "POST",
             f"{config.api_url}/table/cmdb_identifier",
             json={
                 "name": rule_name,
@@ -991,7 +992,7 @@ def create_cmdb_identification_rule(
     for entry in params.entries:
         search_table = entry.search_table or params.table
         try:
-            entry_response = requests.post(
+            entry_response = http_request(auth_manager, "POST",
                 f"{config.api_url}/table/cmdb_identifier_entry",
                 json={
                     "identifier": rule_sys_id,
@@ -1010,7 +1011,7 @@ def create_cmdb_identification_rule(
         except requests.RequestException as e:
             logger.error(f"Failed to create Identifier Entry, rolling back rule {rule_sys_id}: {e}")
             try:
-                requests.delete(
+                http_request(auth_manager, "DELETE",
                     f"{config.api_url}/table/cmdb_identifier/{rule_sys_id}",
                     headers=headers,
                     timeout=config.timeout,
@@ -1110,7 +1111,7 @@ def simulate_cmdb_identification(
 
     url = f"{config.api_url}/identifyreconcile/query"
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             url,
             json={"items": [item]},
             headers={**auth_manager.get_headers(), "Content-Type": "application/json"},
@@ -1269,7 +1270,7 @@ def list_cmdb_reconciliation_rules(
         query_params["sysparm_offset"] = params.offset
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -1504,7 +1505,7 @@ def create_cmdb_reconciliation_rule(
             f"{params.table}: {attributes_str or 'all attributes'} - {entry.discovery_source}"
         )
         try:
-            row_response = requests.post(
+            row_response = http_request(auth_manager, "POST",
                 f"{config.api_url}/table/cmdb_reconciliation_definition",
                 json={
                     "applies_to": params.table,
@@ -1538,7 +1539,7 @@ def create_cmdb_reconciliation_rule(
                 )
                 for row in created_rows:
                     try:
-                        requests.delete(
+                        http_request(auth_manager, "DELETE",
                             f"{config.api_url}/table/cmdb_reconciliation_definition/{row.get('sys_id')}",
                             headers=headers,
                             timeout=config.timeout,
@@ -1566,7 +1567,7 @@ def create_cmdb_reconciliation_rule(
             )
             for row in created_rows:
                 try:
-                    requests.delete(
+                    http_request(auth_manager, "DELETE",
                         f"{config.api_url}/table/cmdb_reconciliation_definition/{row.get('sys_id')}",
                         headers=headers,
                         timeout=config.timeout,
@@ -1654,7 +1655,7 @@ def update_cmdb_reconciliation_rule(
 
     if params.null_update is not None:
         try:
-            get_response = requests.get(
+            get_response = http_request(auth_manager, "GET",
                 f"{config.api_url}/table/cmdb_reconciliation_definition/{params.sys_id}",
                 params={
                     "sysparm_display_value": "true",
@@ -1704,7 +1705,7 @@ def update_cmdb_reconciliation_rule(
         return {"success": False, "message": "No fields provided to update."}
 
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             f"{config.api_url}/table/cmdb_reconciliation_definition/{params.sys_id}",
             json=fields,
             headers=auth_manager.get_headers(),
@@ -1826,7 +1827,7 @@ def list_cmdb_datasource_last_update(
     }
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -1964,7 +1965,7 @@ def list_cmdb_data_refresh_rules(
     }
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_datasource_staleness",
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -2064,7 +2065,7 @@ def create_cmdb_data_refresh_rule(
 
     headers = auth_manager.get_headers()
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             f"{config.api_url}/table/cmdb_datasource_staleness",
             json={
                 "applies_to": params.table,
@@ -2089,7 +2090,7 @@ def create_cmdb_data_refresh_rule(
             f"'{created.get('discovery_source')}'); rolling back."
         )
         try:
-            requests.delete(
+            http_request(auth_manager, "DELETE",
                 f"{config.api_url}/table/cmdb_datasource_staleness/{created.get('sys_id')}",
                 headers=headers,
                 timeout=config.timeout,
@@ -2165,7 +2166,7 @@ def update_cmdb_data_refresh_rule(
         return {"success": False, "message": "No fields provided to update."}
 
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             f"{config.api_url}/table/cmdb_datasource_staleness/{params.sys_id}",
             json=fields,
             headers=auth_manager.get_headers(),
@@ -2281,7 +2282,7 @@ def list_cmdb_ire_data_source_rules(
     }
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_ire_data_source_rule",
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -2387,7 +2388,7 @@ def create_cmdb_ire_data_source_rule(
 
     headers = auth_manager.get_headers()
     try:
-        existing_response = requests.get(
+        existing_response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_ire_data_source_rule",
             params={
                 "sysparm_query": (
@@ -2418,7 +2419,7 @@ def create_cmdb_ire_data_source_rule(
         }
 
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             f"{config.api_url}/table/cmdb_ire_data_source_rule",
             json={
                 "applies_to": params.table,
@@ -2448,7 +2449,7 @@ def create_cmdb_ire_data_source_rule(
             f"'{created.get('discovery_source')}'); rolling back."
         )
         try:
-            requests.delete(
+            http_request(auth_manager, "DELETE",
                 f"{config.api_url}/table/cmdb_ire_data_source_rule/{created.get('sys_id')}",
                 headers=headers,
                 timeout=config.timeout,
@@ -2527,7 +2528,7 @@ def update_cmdb_ire_data_source_rule(
 
     headers = auth_manager.get_headers()
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             f"{config.api_url}/table/cmdb_ire_data_source_rule/{params.sys_id}",
             json=fields,
             headers=headers,
@@ -2615,7 +2616,7 @@ def get_cmdb_class_info(
         return {"success": False, "message": table_error, "class_info": None}
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_class_info",
             params={
                 "sysparm_query": f"class={params.table}",
@@ -2695,7 +2696,7 @@ def list_cmdb_principal_classes(
         filters.append(f"class={params.table}")
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_class_info",
             params={
                 "sysparm_query": "^".join(filters),
@@ -2794,7 +2795,7 @@ def create_cmdb_class_info(
 
     headers = auth_manager.get_headers()
     try:
-        existing_response = requests.get(
+        existing_response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_class_info",
             params={
                 "sysparm_query": f"class={params.table}",
@@ -2831,7 +2832,7 @@ def create_cmdb_class_info(
         fields["description"] = params.description
 
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             f"{config.api_url}/table/cmdb_class_info",
             json=fields,
             headers=headers,
@@ -2903,7 +2904,7 @@ def update_cmdb_class_info(
 
     if params.managed_by_group:
         try:
-            existing_response = requests.get(
+            existing_response = http_request(auth_manager, "GET",
                 f"{config.api_url}/table/cmdb_class_info/{params.sys_id}",
                 params={"sysparm_fields": "class"},
                 headers=headers,
@@ -2944,7 +2945,7 @@ def update_cmdb_class_info(
         return {"success": False, "message": "No fields provided to update."}
 
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             f"{config.api_url}/table/cmdb_class_info/{params.sys_id}",
             json=fields,
             headers=headers,
@@ -3060,7 +3061,7 @@ def list_cmdb_multisource_recompute_tasks(
     }
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_multisource_recomp_task",
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -3125,7 +3126,7 @@ def get_cmdb_multisource_recompute_task(
 
     headers = auth_manager.get_headers()
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_multisource_recomp_task/{params.sys_id}",
             params={"sysparm_display_value": "true", "sysparm_exclude_reference_link": "true"},
             headers=headers,
@@ -3140,7 +3141,7 @@ def get_cmdb_multisource_recompute_task(
         return {"success": False, "message": f"Failed to fetch recompute task: {str(e)}"}
 
     try:
-        ci_response = requests.get(
+        ci_response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_multisource_recomp_task_ci",
             params={
                 "sysparm_query": f"recompute_task_id={params.sys_id}",
@@ -3189,7 +3190,7 @@ def _estimate_recompute_candidate_count(
     """
     query = "" if include_derived_classes else f"sys_class_name={table}"
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/stats/{table}",
             params={"sysparm_query": query, "sysparm_count": "true"},
             headers=auth_manager.get_headers(),
@@ -3305,7 +3306,7 @@ def create_cmdb_multisource_recompute_task(
         payload["source_to_ignore"] = params.source_to_ignore
 
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             f"{config.api_url}/table/cmdb_multisource_recomp_task",
             json=payload,
             headers=auth_manager.get_headers(),
@@ -3372,7 +3373,7 @@ def get_multisource_cmdb_status(
         "glide.identification_engine.multisource_cmdb_ci_enabled",
     ]
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/sys_properties",
             params={
                 "sysparm_query": f"nameIN{','.join(property_names)}",
@@ -3501,7 +3502,7 @@ def list_cmdb_dynamic_reconciliation_rules(
         query_params["sysparm_offset"] = params.offset
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -3642,7 +3643,7 @@ def create_cmdb_dynamic_reconciliation_rule(
     headers = auth_manager.get_headers()
 
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             f"{config.api_url}/table/cmdb_dynamic_reconciliation_definition",
             json={
                 "applies_to": params.table,
@@ -3673,7 +3674,7 @@ def create_cmdb_dynamic_reconciliation_rule(
             "(rule_type/attributes mismatch) — rolling back."
         )
         try:
-            requests.delete(
+            http_request(auth_manager, "DELETE",
                 f"{config.api_url}/table/cmdb_dynamic_reconciliation_definition/{result_sys_id}",
                 headers=headers,
                 timeout=config.timeout,
@@ -3751,7 +3752,7 @@ def update_cmdb_dynamic_reconciliation_rule(
     if params.rule_type is not None:
         if params.rule_type in ("largest_value", "smallest_value"):
             try:
-                get_response = requests.get(
+                get_response = http_request(auth_manager, "GET",
                     f"{config.api_url}/table/cmdb_dynamic_reconciliation_definition/{params.sys_id}",
                     headers=headers,
                     timeout=config.timeout,
@@ -3800,7 +3801,7 @@ def update_cmdb_dynamic_reconciliation_rule(
         return {"success": False, "message": "No fields provided to update."}
 
     try:
-        response = requests.put(
+        response = http_request(auth_manager, "PUT",
             f"{config.api_url}/table/cmdb_dynamic_reconciliation_definition/{params.sys_id}",
             json=fields,
             headers=headers,
@@ -3859,7 +3860,7 @@ def _get_multisource_column_metadata(
     if _MULTISOURCE_COLUMN_METADATA_CACHE:
         return _MULTISOURCE_COLUMN_METADATA_CACHE
 
-    response = requests.get(
+    response = http_request(auth_manager, "GET",
         f"{config.api_url}/table/cmdb_multisource_column_metadata",
         params={"sysparm_fields": "table,field,ms_table_field", "sysparm_limit": 1000},
         headers=auth_manager.get_headers(),
@@ -4056,7 +4057,7 @@ def list_cmdb_multisource_data(
         query_params["sysparm_query"] = "^".join(filters)
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_multisource_data",
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -4134,7 +4135,7 @@ def list_cmdb_multisource_value_conflicts(
         Dictionary with conflicting attributes and each source's value.
     """
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             f"{config.api_url}/table/cmdb_multisource_data",
             params={
                 "sysparm_query": f"ci={params.ci}",
@@ -4288,7 +4289,7 @@ def list_discovery_schedules(
         query_params["sysparm_query"] = "^".join(filters)
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -4427,7 +4428,7 @@ def list_discovery_status(
     query_params["sysparm_query"] = "^".join(filters)
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -4553,7 +4554,7 @@ def list_discovery_logs(
     query_params["sysparm_query"] = query_str
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -4653,7 +4654,7 @@ def list_mid_servers(
         query_params["sysparm_query"] = "^".join(filters)
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),

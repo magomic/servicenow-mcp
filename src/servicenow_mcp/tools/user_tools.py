@@ -8,6 +8,7 @@ import logging
 from typing import List, Optional
 
 import requests
+from servicenow_mcp.utils.http import request as http_request
 from pydantic import BaseModel, Field
 
 from servicenow_mcp.auth.auth_manager import AuthManager
@@ -195,7 +196,7 @@ def create_user(
 
     # Make request
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -271,7 +272,7 @@ def update_user(
 
     # Make request
     try:
-        response = requests.patch(
+        response = http_request(auth_manager, "PATCH",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -334,7 +335,7 @@ def get_user(
 
     # Make request
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -392,7 +393,7 @@ def list_users(
 
     # Make request
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -451,7 +452,7 @@ def list_groups(
 
     # Make request
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -514,7 +515,7 @@ def assign_roles_to_user(
         }
 
         try:
-            response = requests.post(
+            response = http_request(auth_manager, "POST",
                 api_url,
                 json=data,
                 headers=auth_manager.get_headers(),
@@ -551,7 +552,7 @@ def get_role_id(
     }
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -595,7 +596,7 @@ def check_user_has_role(
     }
 
     try:
-        response = requests.get(
+        response = http_request(auth_manager, "GET",
             api_url,
             params=query_params,
             headers=auth_manager.get_headers(),
@@ -648,7 +649,7 @@ def create_group(
 
     # Make request
     try:
-        response = requests.post(
+        response = http_request(auth_manager, "POST",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -719,7 +720,7 @@ def update_group(
 
     # Make request
     try:
-        response = requests.patch(
+        response = http_request(auth_manager, "PATCH",
             api_url,
             json=data,
             headers=auth_manager.get_headers(),
@@ -787,7 +788,7 @@ def add_group_members(
         }
 
         try:
-            response = requests.post(
+            response = http_request(auth_manager, "POST",
                 api_url,
                 json=data,
                 headers=auth_manager.get_headers(),
@@ -854,7 +855,7 @@ def remove_group_members(
 
         try:
             # First find the membership record
-            response = requests.get(
+            response = http_request(auth_manager, "GET",
                 api_url,
                 params=query_params,
                 headers=auth_manager.get_headers(),
@@ -872,7 +873,7 @@ def remove_group_members(
             membership_id = result[0].get("sys_id")
             delete_url = f"{api_url}/{membership_id}"
 
-            response = requests.delete(
+            response = http_request(auth_manager, "DELETE",
                 delete_url,
                 headers=auth_manager.get_headers(),
                 timeout=config.timeout,
