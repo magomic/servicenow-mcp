@@ -252,6 +252,47 @@ from servicenow_mcp.tools.discovery_schedule_tools import (
     CreateDiscoveryScheduleParams,
     create_discovery_schedule as create_discovery_schedule_tool,
 )
+from servicenow_mcp.tools.cmdb_api_tools import (
+    AddCmdbCiRelationParams,
+    DeleteCmdbCiRelationParams,
+    GetCmdbCiRelationsParams,
+    GetCmdbClassMetaParams,
+    GetDiscoveryCiResultsParams,
+    IdentifyReconcileCisParams,
+    ListIrePayloadsParams,
+    get_cmdb_ci_relations as get_cmdb_ci_relations_tool,
+    add_cmdb_ci_relation as add_cmdb_ci_relation_tool,
+    delete_cmdb_ci_relation as delete_cmdb_ci_relation_tool,
+    get_cmdb_class_meta as get_cmdb_class_meta_tool,
+    identify_reconcile_cis as identify_reconcile_cis_tool,
+    list_ire_partial_payloads as list_ire_partial_payloads_tool,
+    list_ire_incomplete_payloads as list_ire_incomplete_payloads_tool,
+    get_discovery_ci_results as get_discovery_ci_results_tool,
+)
+from servicenow_mcp.tools.ci_lifecycle_tools import (
+    CheckCiLifecycleRuleParams,
+    GetCiLifecycleStateParams,
+    RegisterCiLifecycleOperatorParams,
+    RemoveCiActionParams,
+    SetCiActionParams,
+    SetCiOperationalStateParams,
+    get_ci_lifecycle_state as get_ci_lifecycle_state_tool,
+    check_ci_lifecycle_rule as check_ci_lifecycle_rule_tool,
+    register_ci_lifecycle_operator as register_ci_lifecycle_operator_tool,
+    set_ci_operational_state as set_ci_operational_state_tool,
+    set_ci_action as set_ci_action_tool,
+    remove_ci_action as remove_ci_action_tool,
+)
+from servicenow_mcp.tools.app_service_tools import (
+    FindAppServiceParams,
+    PopulateAppServiceParams,
+    RegisterAppServiceParams,
+    SetAppServiceStateParams,
+    find_app_service as find_app_service_tool,
+    register_app_service as register_app_service_tool,
+    populate_app_service as populate_app_service_tool,
+    set_app_service_state as set_app_service_state_tool,
+)
 from servicenow_mcp.tools.table_read_tools import (
     GetTableRecordsParams,
     get_table_records as get_table_records_tool,
@@ -341,6 +382,238 @@ from servicenow_mcp.tools.knowledge_base import (
 )
 from servicenow_mcp.tools.knowledge_base import (
     update_article as update_article_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    AggregateRecordsParams,
+    GetAttachmentParams,
+    GetSystemPropertyParams,
+    GetUserRoleInheritanceParams,
+    ListAttachmentsParams,
+    RenameAttachmentParams,
+    SearchKnowledgeParams,
+    SetSystemPropertyParams,
+    UploadAttachmentParams,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    aggregate_records as aggregate_records_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    list_attachments as list_attachments_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    get_attachment as get_attachment_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    upload_attachment as upload_attachment_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    rename_attachment as rename_attachment_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    get_user_role_inheritance as get_user_role_inheritance_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    get_system_property as get_system_property_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    set_system_property as set_system_property_tool,
+)
+from servicenow_mcp.tools.platform_api_tools import (
+    search_knowledge as search_knowledge_tool,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    CheckChangeConflictsParams,
+    CreateStandardChangeParams,
+    FindChangeWindowParams,
+    GetChangeWorkerParams,
+    ListChangeModelsParams,
+    ListStandardChangeTemplatesParams,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    list_change_models as list_change_models_tool,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    list_standard_change_templates as list_standard_change_templates_tool,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    create_standard_change as create_standard_change_tool,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    check_change_conflicts as check_change_conflicts_tool,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    find_change_window as find_change_window_tool,
+)
+from servicenow_mcp.tools.change_api_tools import (
+    get_change_worker as get_change_worker_tool,
+)
+from servicenow_mcp.tools.catalog_order_tools import (
+    GetCatalogItemDetailsParams,
+    OrderCatalogItemParams,
+    SubmitRecordProducerParams,
+)
+from servicenow_mcp.tools.catalog_order_tools import (
+    get_catalog_item_details as get_catalog_item_details_tool,
+)
+from servicenow_mcp.tools.catalog_order_tools import (
+    order_catalog_item as order_catalog_item_tool,
+)
+from servicenow_mcp.tools.catalog_order_tools import (
+    submit_record_producer as submit_record_producer_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    BackOutUpdateSetParams,
+    CommitUpdateSetParams,
+    GetAtfCodeCoverageParams,
+    GetAtfSuiteResultParams,
+    GetCicdProgressParams,
+    GetInstanceScanResultParams,
+    PreviewUpdateSetParams,
+    RetrieveUpdateSetParams,
+    RunAtfSuiteParams,
+    RunInstanceScanParams,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    run_atf_suite as run_atf_suite_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    get_atf_suite_result as get_atf_suite_result_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    get_atf_code_coverage as get_atf_code_coverage_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    get_cicd_progress as get_cicd_progress_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    run_instance_scan as run_instance_scan_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    get_instance_scan_result as get_instance_scan_result_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    retrieve_update_set as retrieve_update_set_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    preview_update_set as preview_update_set_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    commit_update_set as commit_update_set_tool,
+)
+from servicenow_mcp.tools.cicd_tools import (
+    back_out_update_set as back_out_update_set_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    AccAgentParams,
+    ImportRecordsParams,
+    ListAccAgentsParams,
+    SendEventsParams,
+    SetAccDataCollectionParams,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    send_events as send_events_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    import_records as import_records_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    list_acc_agents as list_acc_agents_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    get_acc_agent as get_acc_agent_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    restart_acc_agent as restart_acc_agent_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    set_acc_data_collection as set_acc_data_collection_tool,
+)
+from servicenow_mcp.tools.itom_ingest_tools import (
+    run_acc_discovery as run_acc_discovery_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    CreateAclParams,
+    CreateChoiceParams,
+    CreateDictionaryEntryParams,
+    CreateFieldLabelParams,
+    CreateSchemaAttributeParams,
+    GetAclParams,
+    ListAclsParams,
+    ListChoicesParams,
+    ListDictionaryEntriesParams,
+    ListFieldLabelsParams,
+    ListSchemaAttributesParams,
+    UpdateAclParams,
+    UpdateChoiceParams,
+    UpdateDictionaryEntryParams,
+    UpdateFieldLabelParams,
+    UpdateSchemaAttributeParams,
+)
+from servicenow_mcp.tools.schema_tools import (
+    list_dictionary_entries as list_dictionary_entries_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    create_dictionary_entry as create_dictionary_entry_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    update_dictionary_entry as update_dictionary_entry_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    list_schema_attributes as list_schema_attributes_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    create_schema_attribute as create_schema_attribute_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    update_schema_attribute as update_schema_attribute_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    list_choices as list_choices_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    create_choice as create_choice_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    update_choice as update_choice_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    list_field_labels as list_field_labels_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    create_field_label as create_field_label_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    update_field_label as update_field_label_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    list_acls as list_acls_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    get_acl as get_acl_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    create_acl as create_acl_tool,
+)
+from servicenow_mcp.tools.schema_tools import (
+    update_acl as update_acl_tool,
+)
+from servicenow_mcp.tools.business_rule_tools import (
+    CreateBusinessRuleParams,
+    GetBusinessRuleParams,
+    ListBusinessRulesParams,
+    UpdateBusinessRuleParams,
+)
+from servicenow_mcp.tools.business_rule_tools import (
+    create_business_rule as create_business_rule_tool,
+)
+from servicenow_mcp.tools.business_rule_tools import (
+    get_business_rule as get_business_rule_tool,
+)
+from servicenow_mcp.tools.business_rule_tools import (
+    list_business_rules as list_business_rules_tool,
+)
+from servicenow_mcp.tools.business_rule_tools import (
+    update_business_rule as update_business_rule_tool,
 )
 from servicenow_mcp.tools.script_include_tools import (
     CreateScriptIncludeParams,
@@ -890,6 +1163,133 @@ def get_tool_definitions(
             "for one CI (cmdb_multisource_data)",
             "json",
         ),
+        # ITOM Tools - CMDB REST APIs, CI Lifecycle, Application Services
+        "get_cmdb_ci_relations": (
+            get_cmdb_ci_relations_tool,
+            GetCmdbCiRelationsParams,
+            Dict[str, Any],
+            "Read the inbound and outbound relationships of a CI (CMDB Instance API)",
+            "json_dict",
+        ),
+        "add_cmdb_ci_relation": (
+            add_cmdb_ci_relation_tool,
+            AddCmdbCiRelationParams,
+            Dict[str, Any],
+            "Add one inbound or outbound relationship to a CI (CMDB Instance API, write)",
+            "json_dict",
+        ),
+        "delete_cmdb_ci_relation": (
+            delete_cmdb_ci_relation_tool,
+            DeleteCmdbCiRelationParams,
+            Dict[str, Any],
+            "Delete one relationship of a CI; refuses dependent relationships unless allow_dependent=true (write)",
+            "json_dict",
+        ),
+        "get_cmdb_class_meta": (
+            get_cmdb_class_meta_tool,
+            GetCmdbClassMetaParams,
+            Dict[str, Any],
+            "Read CMDB class metadata incl. identification and relationship rules (CMDB Meta API)",
+            "json_dict",
+        ),
+        "identify_reconcile_cis": (
+            identify_reconcile_cis_tool,
+            IdentifyReconcileCisParams,
+            Dict[str, Any],
+            "Create or update CIs through the Identification and Reconciliation Engine, or simulate it (write unless simulate=true)",
+            "json_dict",
+        ),
+        "list_ire_partial_payloads": (
+            list_ire_partial_payloads_tool,
+            ListIrePayloadsParams,
+            Dict[str, Any],
+            "List IRE partial payloads waiting to be merged (cmdb_ire_partial_payloads)",
+            "json_dict",
+        ),
+        "list_ire_incomplete_payloads": (
+            list_ire_incomplete_payloads_tool,
+            ListIrePayloadsParams,
+            Dict[str, Any],
+            "List IRE incomplete payloads that could not be identified (cmdb_ire_incomplete_payloads)",
+            "json_dict",
+        ),
+        "get_discovery_ci_results": (
+            get_discovery_ci_results_tool,
+            GetDiscoveryCiResultsParams,
+            Dict[str, Any],
+            "Show per IP what a Discovery run did: classification, CI, last state, issues (discovery_device_history)",
+            "json_dict",
+        ),
+        "get_ci_lifecycle_state": (
+            get_ci_lifecycle_state_tool,
+            GetCiLifecycleStateParams,
+            Dict[str, Any],
+            "Read the operational state and active CI actions of a CI (CI Lifecycle Management API)",
+            "json_dict",
+        ),
+        "check_ci_lifecycle_rule": (
+            check_ci_lifecycle_rule_tool,
+            CheckCiLifecycleRuleParams,
+            Dict[str, Any],
+            "Check whether a CI action or state transition is allowed, or two actions are compatible",
+            "json_dict",
+        ),
+        "register_ci_lifecycle_operator": (
+            register_ci_lifecycle_operator_tool,
+            RegisterCiLifecycleOperatorParams,
+            Dict[str, Any],
+            "Register an operator and get the requestor_id needed for lifecycle changes (write)",
+            "json_dict",
+        ),
+        "set_ci_operational_state": (
+            set_ci_operational_state_tool,
+            SetCiOperationalStateParams,
+            Dict[str, Any],
+            "Set the operational state of one or more CIs (write)",
+            "json_dict",
+        ),
+        "set_ci_action": (
+            set_ci_action_tool,
+            SetCiActionParams,
+            Dict[str, Any],
+            "Add a CI action such as Patching (optionally with lease) to one or more CIs (write)",
+            "json_dict",
+        ),
+        "remove_ci_action": (
+            remove_ci_action_tool,
+            RemoveCiActionParams,
+            Dict[str, Any],
+            "Remove a CI action from one or more CIs (write)",
+            "json_dict",
+        ),
+        "find_app_service": (
+            find_app_service_tool,
+            FindAppServiceParams,
+            Dict[str, Any],
+            "Find an Application Service incl. upstream relationships (SG Services API)",
+            "json_dict",
+        ),
+        "register_app_service": (
+            register_app_service_tool,
+            RegisterAppServiceParams,
+            Dict[str, Any],
+            "Register an Application Service with tags and upstream relationships (write)",
+            "json_dict",
+        ),
+        "populate_app_service": (
+            populate_app_service_tool,
+            PopulateAppServiceParams,
+            Dict[str, Any],
+            "Populate an Application Service with CIs via CMDB group, hierarchy, tags or service candidate (write)",
+            "json_dict",
+        ),
+        "set_app_service_state": (
+            set_app_service_state_tool,
+            SetAppServiceStateParams,
+            Dict[str, Any],
+            "Activate, deactivate or retire an Application Service (write)",
+            "json_dict",
+        ),
         # Catalog Tools
         "list_catalog_items": (
             list_catalog_items_tool,
@@ -1196,6 +1596,394 @@ def get_tool_definitions(
             str,  # Expects JSON string
             "Delete a script include in ServiceNow",
             "json_dict",  # Tool returns Pydantic model
+        ),
+        # Platform REST APIs, Change Management API, Catalog ordering, CI/CD, ITOM ingestion
+        "aggregate_records": (
+            aggregate_records_tool,
+            AggregateRecordsParams,
+            str,
+            "Count, group and aggregate records of any table (avg/min/max/sum, group_by, having) via the Aggregate API",
+            "json_dict",
+        ),
+        "list_attachments": (
+            list_attachments_tool,
+            ListAttachmentsParams,
+            str,
+            "List attachment metadata, e.g. of one record (Attachment API)",
+            "json_dict",
+        ),
+        "get_attachment": (
+            get_attachment_tool,
+            GetAttachmentParams,
+            str,
+            "Read attachment metadata and optionally its content (inline or saved to a local file)",
+            "json_dict",
+        ),
+        "upload_attachment": (
+            upload_attachment_tool,
+            UploadAttachmentParams,
+            str,
+            "Upload a local file or text/base64 content as attachment to a record (write)",
+            "json_dict",
+        ),
+        "rename_attachment": (
+            rename_attachment_tool,
+            RenameAttachmentParams,
+            str,
+            "Rename an attachment (write)",
+            "json_dict",
+        ),
+        "get_user_role_inheritance": (
+            get_user_role_inheritance_tool,
+            GetUserRoleInheritanceParams,
+            str,
+            "Direct and inherited roles of a user (from roles and groups)",
+            "json_dict",
+        ),
+        "get_system_property": (
+            get_system_property_tool,
+            GetSystemPropertyParams,
+            str,
+            "Read a system property (sys_properties) by name, or list properties by name fragment",
+            "json_dict",
+        ),
+        "set_system_property": (
+            set_system_property_tool,
+            SetSystemPropertyParams,
+            str,
+            "Set or create a system property (write; flushes the cache cluster-wide, needs acknowledge_cache_flush=true)",
+            "json_dict",
+        ),
+        "search_knowledge": (
+            search_knowledge_tool,
+            SearchKnowledgeParams,
+            str,
+            "Ranked knowledge search with snippets, featured or most viewed articles (Knowledge API sn_km_api)",
+            "json_dict",
+        ),
+        "list_change_models": (
+            list_change_models_tool,
+            ListChangeModelsParams,
+            str,
+            "List change models (Change Management API)",
+            "json_dict",
+        ),
+        "list_standard_change_templates": (
+            list_standard_change_templates_tool,
+            ListStandardChangeTemplatesParams,
+            str,
+            "List published standard change templates",
+            "json_dict",
+        ),
+        "create_standard_change": (
+            create_standard_change_tool,
+            CreateStandardChangeParams,
+            str,
+            "Create a standard change from a published template (write)",
+            "json_dict",
+        ),
+        "check_change_conflicts": (
+            check_change_conflicts_tool,
+            CheckChangeConflictsParams,
+            str,
+            "Run, read or cancel the conflict check of a change",
+            "json_dict",
+        ),
+        "find_change_window": (
+            find_change_window_tool,
+            FindChangeWindowParams,
+            str,
+            "Find free schedule windows for a CI or change, optionally apply the first one (asynchronous)",
+            "json_dict",
+        ),
+        "get_change_worker": (
+            get_change_worker_tool,
+            GetChangeWorkerParams,
+            str,
+            "Read state and result of an asynchronous change worker (e.g. schedule search)",
+            "json_dict",
+        ),
+        "get_catalog_item_details": (
+            get_catalog_item_details_tool,
+            GetCatalogItemDetailsParams,
+            str,
+            "Catalog item or record producer with its variables (mandatory, type, choices) via the Service Catalog API",
+            "json_dict",
+        ),
+        "order_catalog_item": (
+            order_catalog_item_tool,
+            OrderCatalogItemParams,
+            str,
+            "Order a catalog item directly (order_now) as the API user (write)",
+            "json_dict",
+        ),
+        "submit_record_producer": (
+            submit_record_producer_tool,
+            SubmitRecordProducerParams,
+            str,
+            "Submit a record producer and return the created record (write)",
+            "json_dict",
+        ),
+        "run_atf_suite": (
+            run_atf_suite_tool,
+            RunAtfSuiteParams,
+            str,
+            "Start an ATF test suite (asynchronous; CICD API)",
+            "json_dict",
+        ),
+        "get_atf_suite_result": (
+            get_atf_suite_result_tool,
+            GetAtfSuiteResultParams,
+            str,
+            "Result of an ATF suite run (success/failure/error/skip counts)",
+            "json_dict",
+        ),
+        "get_atf_code_coverage": (
+            get_atf_code_coverage_tool,
+            GetAtfCodeCoverageParams,
+            str,
+            "Code coverage of ATF test or suite runs",
+            "json_dict",
+        ),
+        "get_cicd_progress": (
+            get_cicd_progress_tool,
+            GetCicdProgressParams,
+            str,
+            "Progress of an asynchronous CI/CD operation, optionally waiting for completion",
+            "json_dict",
+        ),
+        "run_instance_scan": (
+            run_instance_scan_tool,
+            RunInstanceScanParams,
+            str,
+            "Start an Instance Scan (full, point, suite or combo)",
+            "json_dict",
+        ),
+        "get_instance_scan_result": (
+            get_instance_scan_result_tool,
+            GetInstanceScanResultParams,
+            str,
+            "Result and findings of an Instance Scan",
+            "json_dict",
+        ),
+        "retrieve_update_set": (
+            retrieve_update_set_tool,
+            RetrieveUpdateSetParams,
+            str,
+            "Retrieve an update set from a source instance (write; CICD Update Set API)",
+            "json_dict",
+        ),
+        "preview_update_set": (
+            preview_update_set_tool,
+            PreviewUpdateSetParams,
+            str,
+            "Preview a retrieved update set (conflict check)",
+            "json_dict",
+        ),
+        "commit_update_set": (
+            commit_update_set_tool,
+            CommitUpdateSetParams,
+            str,
+            "Commit one or several retrieved update sets in order (write)",
+            "json_dict",
+        ),
+        "back_out_update_set": (
+            back_out_update_set_tool,
+            BackOutUpdateSetParams,
+            str,
+            "Back out a committed update set (write)",
+            "json_dict",
+        ),
+        "send_events": (
+            send_events_tool,
+            SendEventsParams,
+            str,
+            "Send events to Event Management (jsonv2 web service; bypasses em_event business rules)",
+            "json_dict",
+        ),
+        "import_records": (
+            import_records_tool,
+            ImportRecordsParams,
+            str,
+            "Load rows into an import set staging table and transform them (Import Set API; write)",
+            "json_dict",
+        ),
+        "list_acc_agents": (
+            list_acc_agents_tool,
+            ListAccAgentsParams,
+            str,
+            "List Agent Client Collector agents with status, data collection and duplicates",
+            "json_dict",
+        ),
+        "get_acc_agent": (
+            get_acc_agent_tool,
+            AccAgentParams,
+            str,
+            "Status of one Agent Client Collector agent",
+            "json_dict",
+        ),
+        "restart_acc_agent": (
+            restart_acc_agent_tool,
+            AccAgentParams,
+            str,
+            "Restart an Agent Client Collector agent (Linux with systemd, Windows)",
+            "json_dict",
+        ),
+        "set_acc_data_collection": (
+            set_acc_data_collection_tool,
+            SetAccDataCollectionParams,
+            str,
+            "Switch data collection of an Agent Client Collector agent on or off",
+            "json_dict",
+        ),
+        "run_acc_discovery": (
+            run_acc_discovery_tool,
+            AccAgentParams,
+            str,
+            "Run the discovery check for the CIs of an Agent Client Collector agent",
+            "json_dict",
+        ),
+        # Schema and security metadata (dictionary, attributes, choices, labels, ACLs)
+        "list_dictionary_entries": (
+            list_dictionary_entries_tool,
+            ListDictionaryEntriesParams,
+            str,
+            "List dictionary entries (sys_dictionary) of a table: columns with type, length, reference, choice and attributes",
+            "json_dict",
+        ),
+        "create_dictionary_entry": (
+            create_dictionary_entry_tool,
+            CreateDictionaryEntryParams,
+            str,
+            "Create a column on a table (sys_dictionary; schema change, hard to undo)",
+            "json_dict",
+        ),
+        "update_dictionary_entry": (
+            update_dictionary_entry_tool,
+            UpdateDictionaryEntryParams,
+            str,
+            "Modify a dictionary entry (sys_dictionary); applies to all extending tables",
+            "json_dict",
+        ),
+        "list_schema_attributes": (
+            list_schema_attributes_tool,
+            ListSchemaAttributesParams,
+            str,
+            "List dictionary attribute definitions (sys_schema_attribute)",
+            "json_dict",
+        ),
+        "create_schema_attribute": (
+            create_schema_attribute_tool,
+            CreateSchemaAttributeParams,
+            str,
+            "Create a dictionary attribute definition (sys_schema_attribute)",
+            "json_dict",
+        ),
+        "update_schema_attribute": (
+            update_schema_attribute_tool,
+            UpdateSchemaAttributeParams,
+            str,
+            "Modify a dictionary attribute definition (sys_schema_attribute)",
+            "json_dict",
+        ),
+        "list_choices": (
+            list_choices_tool,
+            ListChoicesParams,
+            str,
+            "List choice values of a field (sys_choice) incl. sequence, language and inactive flag",
+            "json_dict",
+        ),
+        "create_choice": (
+            create_choice_tool,
+            CreateChoiceParams,
+            str,
+            "Create a choice value for a field (sys_choice)",
+            "json_dict",
+        ),
+        "update_choice": (
+            update_choice_tool,
+            UpdateChoiceParams,
+            str,
+            "Modify or deactivate a choice value (sys_choice)",
+            "json_dict",
+        ),
+        "list_field_labels": (
+            list_field_labels_tool,
+            ListFieldLabelsParams,
+            str,
+            "List field and table labels, hints and help per language (sys_documentation)",
+            "json_dict",
+        ),
+        "create_field_label": (
+            create_field_label_tool,
+            CreateFieldLabelParams,
+            str,
+            "Create a label record for a table or column and language, e.g. a translation (sys_documentation)",
+            "json_dict",
+        ),
+        "update_field_label": (
+            update_field_label_tool,
+            UpdateFieldLabelParams,
+            str,
+            "Modify a label, plural, hint or help text (sys_documentation)",
+            "json_dict",
+        ),
+        "list_acls": (
+            list_acls_tool,
+            ListAclsParams,
+            str,
+            "List ACLs (sys_security_acl) of a table with operation, type, condition and required roles",
+            "json_dict",
+        ),
+        "get_acl": (
+            get_acl_tool,
+            GetAclParams,
+            str,
+            "Get one ACL incl. script, condition and required roles",
+            "json_dict",
+        ),
+        "create_acl": (
+            create_acl_tool,
+            CreateAclParams,
+            str,
+            "Create an ACL with roles (sys_security_acl); inactive unless active=true; needs elevated security_admin",
+            "json_dict",
+        ),
+        "update_acl": (
+            update_acl_tool,
+            UpdateAclParams,
+            str,
+            "Modify an ACL or add roles (sys_security_acl); needs elevated security_admin",
+            "json_dict",
+        ),
+        # Business Rule Tools (sys_script)
+        "list_business_rules": (
+            list_business_rules_tool,
+            ListBusinessRulesParams,
+            str,
+            "List server-side business rules (sys_script), filterable by table, active, when, name or script text",
+            "json_dict",
+        ),
+        "get_business_rule": (
+            get_business_rule_tool,
+            GetBusinessRuleParams,
+            str,
+            "Get one business rule (sys_script) by sys_id or name, incl. script and conditions",
+            "json_dict",
+        ),
+        "create_business_rule": (
+            create_business_rule_tool,
+            CreateBusinessRuleParams,
+            str,
+            "Create a business rule (sys_script); created inactive unless active=true",
+            "json_dict",
+        ),
+        "update_business_rule": (
+            update_business_rule_tool,
+            UpdateBusinessRuleParams,
+            str,
+            "Modify a business rule (sys_script); only the given fields change, incl. activate/deactivate",
+            "json_dict",
         ),
         # Knowledge Base Tools
         "create_knowledge_base": (

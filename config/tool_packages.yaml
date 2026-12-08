@@ -22,6 +22,16 @@ service_desk:
   # Knowledge Lookup
   - get_article
   - list_articles
+  # Added 2026-12: REST API tools
+  - aggregate_records
+  - list_attachments
+  - get_attachment
+  - upload_attachment
+  - rename_attachment
+  - search_knowledge
+  - get_catalog_item_details
+  - order_catalog_item
+  - submit_record_producer
 
 catalog_builder:
   # Core Catalog
@@ -48,6 +58,10 @@ catalog_builder:
   - create_user_criteria_condition
   # Optimization
   - get_optimization_recommendations
+  # Added 2026-12: REST API tools
+  - get_catalog_item_details
+  - order_catalog_item
+  - submit_record_producer
 
 change_coordinator:
   # Change Lifecycle
@@ -60,6 +74,13 @@ change_coordinator:
   - submit_change_for_approval
   - approve_change
   - reject_change
+  # Added 2026-12: REST API tools
+  - list_change_models
+  - list_standard_change_templates
+  - create_standard_change
+  - check_change_conflicts
+  - find_change_window
+  - get_change_worker
 
 knowledge_author:
   # KB Management
@@ -74,8 +95,15 @@ knowledge_author:
   - publish_article
   - list_articles
   - get_article
+  # Added 2026-12: REST API tools
+  - search_knowledge
 
 platform_developer:
+  # Business Rules
+  - list_business_rules
+  - get_business_rule
+  - create_business_rule
+  - update_business_rule
   # Script Includes
   - list_script_includes
   - get_script_include
@@ -108,6 +136,43 @@ platform_developer:
   - commit_changeset
   - publish_changeset
   - add_file_to_changeset
+  # Added 2026-12: REST API tools
+  - aggregate_records
+  - list_attachments
+  - get_attachment
+  - upload_attachment
+  - rename_attachment
+  - get_user_role_inheritance
+  - get_system_property
+  - set_system_property
+  - run_atf_suite
+  - get_atf_suite_result
+  - get_atf_code_coverage
+  - get_cicd_progress
+  - run_instance_scan
+  - get_instance_scan_result
+  - retrieve_update_set
+  - preview_update_set
+  - commit_update_set
+  - back_out_update_set
+  - import_records
+  # Schema and security metadata (dictionary, attributes, choices, labels, ACLs)
+  - list_dictionary_entries
+  - create_dictionary_entry
+  - update_dictionary_entry
+  - list_schema_attributes
+  - create_schema_attribute
+  - update_schema_attribute
+  - list_choices
+  - create_choice
+  - update_choice
+  - list_field_labels
+  - create_field_label
+  - update_field_label
+  - list_acls
+  - get_acl
+  - create_acl
+  - update_acl
 
 agile_management:
   # Story Management
@@ -186,6 +251,36 @@ itom:
   - get_cmdb_multisource_column_mapping
   - list_cmdb_multisource_data
   - list_cmdb_multisource_value_conflicts
+  # CMDB REST APIs (relations, class meta, IRE commit, IRE payloads, Discovery results)
+  - get_cmdb_ci_relations
+  - add_cmdb_ci_relation
+  - delete_cmdb_ci_relation
+  - get_cmdb_class_meta
+  - identify_reconcile_cis
+  - list_ire_partial_payloads
+  - list_ire_incomplete_payloads
+  - get_discovery_ci_results
+  # CI Lifecycle Management
+  - get_ci_lifecycle_state
+  - check_ci_lifecycle_rule
+  - register_ci_lifecycle_operator
+  - set_ci_operational_state
+  - set_ci_action
+  - remove_ci_action
+  # Application Services (SG Services API)
+  - find_app_service
+  - register_app_service
+  - populate_app_service
+  - set_app_service_state
+  # Added 2026-12: REST API tools
+  - aggregate_records
+  - send_events
+  - import_records
+  - list_acc_agents
+  - get_acc_agent
+  - restart_acc_agent
+  - set_acc_data_collection
+  - run_acc_discovery
 
 system_administrator:
   # User Management
@@ -202,6 +297,28 @@ system_administrator:
   # System Logs
   - list_syslog_entries
   - get_syslog_entry
+  # Added 2026-12: REST API tools
+  - aggregate_records
+  - get_user_role_inheritance
+  - get_system_property
+  - set_system_property
+  # Schema and security metadata (dictionary, attributes, choices, labels, ACLs)
+  - list_dictionary_entries
+  - create_dictionary_entry
+  - update_dictionary_entry
+  - list_schema_attributes
+  - create_schema_attribute
+  - update_schema_attribute
+  - list_choices
+  - create_choice
+  - update_choice
+  - list_field_labels
+  - create_field_label
+  - update_field_label
+  - list_acls
+  - get_acl
+  - create_acl
+  - update_acl
 
 full:
   # Incident Management
@@ -252,6 +369,27 @@ full:
   - get_cmdb_multisource_column_mapping
   - list_cmdb_multisource_data
   - list_cmdb_multisource_value_conflicts
+  # CMDB REST APIs (relations, class meta, IRE commit, IRE payloads, Discovery results)
+  - get_cmdb_ci_relations
+  - add_cmdb_ci_relation
+  - delete_cmdb_ci_relation
+  - get_cmdb_class_meta
+  - identify_reconcile_cis
+  - list_ire_partial_payloads
+  - list_ire_incomplete_payloads
+  - get_discovery_ci_results
+  # CI Lifecycle Management
+  - get_ci_lifecycle_state
+  - check_ci_lifecycle_rule
+  - register_ci_lifecycle_operator
+  - set_ci_operational_state
+  - set_ci_action
+  - remove_ci_action
+  # Application Services (SG Services API)
+  - find_app_service
+  - register_app_service
+  - populate_app_service
+  - set_app_service_state
   # Catalog (Core)
   - list_catalogs
   - list_catalog_items
@@ -301,6 +439,11 @@ full:
   - commit_changeset
   - publish_changeset
   - add_file_to_changeset
+  # Business Rules
+  - list_business_rules
+  - get_business_rule
+  - create_business_rule
+  - update_business_rule
   # Script Include
   - list_script_includes
   - get_script_include
@@ -356,3 +499,56 @@ full:
   - create_project
   - update_project
   - list_projects
+  # Platform REST APIs, Change Management API, Catalog ordering, CI/CD, ITOM ingestion
+  - aggregate_records
+  - list_attachments
+  - get_attachment
+  - upload_attachment
+  - rename_attachment
+  - get_user_role_inheritance
+  - get_system_property
+  - set_system_property
+  - search_knowledge
+  - list_change_models
+  - list_standard_change_templates
+  - create_standard_change
+  - check_change_conflicts
+  - find_change_window
+  - get_change_worker
+  - get_catalog_item_details
+  - order_catalog_item
+  - submit_record_producer
+  - run_atf_suite
+  - get_atf_suite_result
+  - get_atf_code_coverage
+  - get_cicd_progress
+  - run_instance_scan
+  - get_instance_scan_result
+  - retrieve_update_set
+  - preview_update_set
+  - commit_update_set
+  - back_out_update_set
+  - send_events
+  - import_records
+  - list_acc_agents
+  - get_acc_agent
+  - restart_acc_agent
+  - set_acc_data_collection
+  - run_acc_discovery
+  # Schema and security metadata (dictionary, attributes, choices, labels, ACLs)
+  - list_dictionary_entries
+  - create_dictionary_entry
+  - update_dictionary_entry
+  - list_schema_attributes
+  - create_schema_attribute
+  - update_schema_attribute
+  - list_choices
+  - create_choice
+  - update_choice
+  - list_field_labels
+  - create_field_label
+  - update_field_label
+  - list_acls
+  - get_acl
+  - create_acl
+  - update_acl

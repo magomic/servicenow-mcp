@@ -155,7 +155,7 @@ The default `config/tool_packages.yaml` includes the following role-based packag
 -   `catalog_builder`: Tools for creating and managing service catalog items, categories, variables, and related scripting (UI Policies, User Criteria).
 -   `change_coordinator`: Tools for managing the change request lifecycle, including tasks and approvals.
 -   `knowledge_author`: Tools for creating and managing knowledge bases, categories, and articles.
--   `platform_developer`: Tools for server-side scripting (Script Includes), workflow development, and deployment (Changesets).
+-   `platform_developer`: Tools for server-side scripting (Business Rules, Script Includes), workflow development, and deployment (Changesets).
 -   `system_administrator`: Tools for user/group management and viewing system logs.
 -   `agile_management`: Tools for managing user stories, epics, scrum tasks, and projects.
 -   `itom`: Mostly read-only tools for CMDB search, CMDB Identification Rules (create + simulate), and Discovery schedules/status/logs/MID Servers.
@@ -239,6 +239,53 @@ The default `config/tool_packages.yaml` includes the following role-based packag
 4. **update_workflow** - Update an existing workflow in ServiceNow
 5. **delete_workflow** - Delete a workflow from ServiceNow
 
+#### Platform REST API Tools
+
+1. **aggregate_records** - Count, group and aggregate records of any table (Aggregate API `/api/now/stats`)
+2. **list_attachments** / **get_attachment** / **upload_attachment** / **rename_attachment** - Attachments of any record (Attachment API); downloads inline or to a local file, uploads from a local file or text/base64
+3. **get_user_role_inheritance** - Direct and inherited roles of a user
+4. **get_system_property** / **set_system_property** - Read and set `sys_properties`; setting requires `acknowledge_cache_flush=true` because every change flushes the cache cluster-wide
+5. **search_knowledge** - Ranked knowledge search with snippets, featured and most viewed articles (Knowledge API `sn_km_api`)
+
+#### Change Management API Tools (`/api/sn_chg_rest`)
+
+1. **list_change_models** / **list_standard_change_templates** - Change models and published standard change templates
+2. **create_standard_change** - Standard change from a template (description and plans come from the template)
+3. **check_change_conflicts** - Run, read or cancel the conflict check; only the empty `conflicts` list means "no conflicts"
+4. **find_change_window** / **get_change_worker** - Free schedule windows for a CI or change (asynchronous worker), optionally apply the first one
+
+#### Service Catalog Ordering Tools (`/api/sn_sc`)
+
+1. **get_catalog_item_details** - Item or record producer with variables (mandatory, type, choices)
+2. **order_catalog_item** - Order directly (`order_now`); checks mandatory variables first
+3. **submit_record_producer** - Submit a record producer, returns the created record
+
+#### CI/CD Tools (`/api/sn_cicd`, role `sn_cicd.sys_ci_automation`)
+
+1. **run_atf_suite** / **get_atf_suite_result** / **get_atf_code_coverage** - ATF runs and code coverage
+2. **run_instance_scan** / **get_instance_scan_result** - Full, point, suite and combo scans with findings
+3. **retrieve_update_set** / **preview_update_set** / **commit_update_set** / **back_out_update_set** - Move update sets between instances
+4. **get_cicd_progress** - Progress of any asynchronous CI/CD operation (optionally waits)
+
+Verified live (2026-12-03): aggregate, attachments (list, read, upload, rename), role inheritance, property read, change models/templates, standard change, conflict check, schedule windows, catalog item details, business rules (list, get, create, update), point Instance Scan. Not verified: `search_knowledge`, `send_events` and the ACC tools (plugins not installed on the test instance), ATF runs (`sn_atf.runner.enabled` is false there), ordering, update set transfer, setting properties, `import_records` with a real staging table. Note: windows from `find_change_window` are in the API user's time zone, dates passed to `create_standard_change` are UTC.
+
+#### Schema and Security Metadata Tools
+
+Read, create and modify (no delete) via the Table API. Module `schema_tools.py`.
+
+1. **list_dictionary_entries** / **create_dictionary_entry** / **update_dictionary_entry** - Columns in `sys_dictionary`. Creating an entry creates a real column (custom prefix `u_`/`x_` enforced unless `allow_unprefixed_name`); changes on `sys_*` tables need `allow_system_table=true`
+2. **list_schema_attributes** / **create_schema_attribute** / **update_schema_attribute** - Dictionary attribute definitions in `sys_schema_attribute`
+3. **list_choices** / **create_choice** / **update_choice** - Choice values in `sys_choice` (value max. 40 characters; deactivate instead of deleting)
+4. **list_field_labels** / **create_field_label** / **update_field_label** - Labels, plurals, hints and help per language in `sys_documentation` (empty element = label of the table)
+5. **list_acls** / **get_acl** / **create_acl** / **update_acl** - ACLs in `sys_security_acl` incl. roles (`sys_security_acl_role`). New ACLs are inactive unless `active=true`; roles can be added but not removed. Writing needs the elevated role `security_admin`
+
+#### Business Rule Management Tools
+
+1. **list_business_rules** - List business rules (`sys_script`), filterable by table, active, when, name or script text
+2. **get_business_rule** - Get one business rule by sys_id or name, incl. script and conditions
+3. **create_business_rule** - Create a business rule; created inactive unless `active=true`
+4. **update_business_rule** - Modify a business rule (only the given fields change), incl. activate/deactivate
+
 #### Script Include Management Tools
 
 1. **list_script_includes** - List script includes from ServiceNow
@@ -298,6 +345,15 @@ See [docs/itom_management.md](docs/itom_management.md) for full parameter detail
 12. **list_itom_table_fields** - List the real fields on an ITOM/CMDB table (for `get_cmdb_ci`'s `field` and `post_cmdb_ci`'s `fields` parameters)
 13. **create_cmdb_identification_rule** - Create a CMDB Identification Rule with its Identifier Entries (write)
 14. **simulate_cmdb_identification** - Simulate CI identification for candidate values without committing anything (Identification and Reconciliation Engine)
+15. **get_cmdb_ci_relations** - Inbound and outbound relationships of a CI (CMDB Instance API)
+16. **add_cmdb_ci_relation** / **delete_cmdb_ci_relation** - Add or delete a CI relationship; dependent relationships are protected (write)
+17. **get_cmdb_class_meta** - Class metadata incl. identification and relationship rules (CMDB Meta API)
+18. **identify_reconcile_cis** - Create/update CIs through the IRE incl. Enhanced IRE, or simulate (write)
+19. **list_ire_partial_payloads** / **list_ire_incomplete_payloads** - IRE payloads that were not (yet) committed
+20. **get_discovery_ci_results** - Per-IP results of a Discovery run
+21. **get_ci_lifecycle_state** / **check_ci_lifecycle_rule** - Operational state, CI actions and lifecycle rules (CI Lifecycle Management API)
+22. **register_ci_lifecycle_operator** / **set_ci_operational_state** / **set_ci_action** / **remove_ci_action** - Change operational states and CI actions (write)
+23. **find_app_service** / **register_app_service** / **populate_app_service** / **set_app_service_state** - Application Services via the SG Services API (write except find)
 
 #### UI Policy Tools
 
@@ -448,6 +504,22 @@ Below are some example natural language queries you can use with Claude to inter
 - "List all MID Servers and their status"
 - "Create an Identification Rule for cmdb_ci_linux_server based on serial_number"
 - "Simulate identifying a cmdb_ci_linux_server with name=web01 and serial_number=ABC123"
+- "Show all relationships of CI web01 (cmdb_ci_linux_server)"
+- "Which attributes identify cmdb_ci_linux_server?"
+- "Simulate, then commit, a Linux server web02 with serial number XYZ through the IRE with data source ServiceNow"
+- "Which IP addresses of Discovery run DIS0010004 had problems?"
+- "Set CI &lt;sys_id&gt; to Patching for 2 hours"
+- "Register the application service 'Web Shop' (Test) and populate it from CMDB group &lt;group_id&gt;"
+
+#### Platform REST API Examples
+
+- "How many active incidents are there per priority?"
+- "Show the attachments of INC0010001 and attach this log file"
+- "Which roles does user abel.tuter have, and where do they come from?"
+- "Is there a free 2-hour window next week for CI web01?"
+- "Order a standard laptop for abel.tuter"
+- "Run the ATF suite 'Smoke Tests' and show the result"
+- "Scan business rule <sys_id> with Instance Scan"
 
 #### Knowledge Base Examples
 - "Create a new knowledge base for the IT department"

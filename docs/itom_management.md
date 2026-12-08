@@ -256,6 +256,114 @@ Dynamic Reconciliation Rules are a *data-driven* alternative to Static Reconcili
     - Parameters:
       - `mid_server_id` (required): sys_id or exact name
 
+### CI Relationships (CMDB Instance API, `/api/now/cmdb/instance`)
+
+Role `itil`. Module `cmdb_api_tools.py`.
+
+39. **get_cmdb_ci_relations** - Read the inbound and outbound relationships of a CI
+    - Parameters: `class_name` (required), `sys_id` (required), `include_attributes` (default `false`)
+    - Outbound: the CI is the parent, `target` is the child. Inbound: `target` is the parent.
+
+40. **add_cmdb_ci_relation** - Add one relationship to a CI (write)
+    - Parameters: `class_name`, `sys_id`, `target_sys_id`, `relation_type` (exact `cmdb_rel_type` name such as `Runs on::Runs`, or sys_id), `direction` (`outbound` = CI is parent, `inbound` = CI is child), `source` (required by the API, a `cmdb_ci.discovery_source` choice value; validated up front)
+
+41. **delete_cmdb_ci_relation** - Delete one relationship of a CI (write)
+    - Parameters: `class_name`, `sys_id`, `rel_sys_id` (from `get_cmdb_ci_relations`), `allow_dependent` (default `false`)
+    - Dependent relationships are used by the IRE to identify a CI and should not be deleted directly. The tool reads the identification rules of both ends via the CMDB Meta API; if a dependent rule (`is_independent=false`) lists this relationship in `depends_on` (same relationship type, parent and child classes matching incl. ancestors), it refuses to delete unless `allow_dependent=true`. If the check itself fails, it also refuses.
+    - Confirmed live: for an application that *Runs on* a server, the dependent CI is the **parent** (Application Rule: `cmdb_ci_appl -[Runs on]-> cmdb_ci_hardware`). A first version that only checked the child class would have missed this; it was caught in live testing before anything was deleted.
+
+### CMDB Class Metadata (CMDB Meta API, `/api/now/cmdb/meta`)
+
+42. **get_cmdb_class_meta** - Parent, child classes, identification rules, relationship rules of a class
+    - Parameters: `class_name` (required), `include_attributes` (default `false`, returns only the attribute count), `include_details` (default `false`: child classes, related-entry rules and relationship rules only as counts; the Meta API returns relationship rules with many duplicates, which are removed)
+    - Useful before building an IRE payload (which attributes identify the class?).
+
+### Identification and Reconciliation (`/api/now/identifyreconcile`)
+
+43. **identify_reconcile_cis** - Create or update CIs through the IRE, or simulate it (write unless `simulate=true`)
+    - Parameters: `items` (IRE items with `className`, `values`, optional `internal_id`, `lookup`, `related`, `settings`, `sys_object_source_info`), `data_source` (required), `relations`, `reference_items`, `simulate` (default `false`), `enhanced` (default `false`), `options` (only with `enhanced`, e.g. `partial_payloads:false,generate_summary:true`)
+    - Endpoint: `/identifyreconcile`, `/enhanced`, `/query` (simulate) or `/queryEnhanced` (simulate enhanced).
+    - Confirmed live: simulate and commit of a Windows server plus a dependent application with a *Runs on* relation; a missing criterion attribute is reported as `MISSING_MATCHING_ATTRIBUTES` (use `get_cmdb_class_meta` to see the identifier attributes).
+    - `data_source` is required by this tool because without `sysparm_data_source` the API puts the payload into the incomplete payloads table.
+    - While `partial_payloads` is on (default), `partial_commits` and `deduplicate_payloads` are always on.
+    - Unlike `simulate_cmdb_identification` (one item, simulate only) this tool accepts several items plus relations.
+
+### IRE Partial and Incomplete Payloads
+
+44. **list_ire_partial_payloads** - Items waiting to be merged with a later payload (`cmdb_ire_partial_payloads`, deleted after 90 days)
+45. **list_ire_incomplete_payloads** - Items that could not be identified; logged only, never processed again (`cmdb_ire_incomplete_payloads`)
+    - Parameters (both): `limit` (1-100), `offset`, `query` (encoded query), `max_field_chars` (default 1000, truncates the JSON payload; 0 = no truncation)
+    - Field names of these two tables were not verified live (no read access in the verification setup), so the tools return all non-system fields generically.
+
+### Discovery Results per Device (`discovery_device_history`)
+
+46. **get_discovery_ci_results** - What a Discovery run did per IP address
+    - Parameters: `status_id` (required, sys_id or number such as `DIS0010004`), `limit` (1-500), `only_problems` (only devices with issues or without a CI)
+    - Returns per device: IP, CI, `classified_as`, classification probe, `last_state`, issues, scan status, plus counts per `last_state`. Field names confirmed live.
+
+### CI Lifecycle Management (`/api/now/cilifecyclemgmt`)
+
+Module `ci_lifecycle_tools.py`. All parameters are query parameters. Changing calls need a `requestor_id`: a workflow context sys_id or an operator registered with `register_ci_lifecycle_operator` (stored in `statemgmt_register_users`). The platform blocks not-allowed actions and state transitions and reports them in `errors` (e.g. `NOT_ALLOWED_CI_ACTION`, `INVALID_OPS_STATE_TRANSITION`); the tools then return `success: false`. Confirmed live on an instance without CI Lifecycle configuration: `INVALID_CI_ACTION` (action not defined) and `UNPRIORITIZED_OPS_STATE` (state without priority); the tools add a hint that this is instance configuration.
+
+47. **get_ci_lifecycle_state** - Operational state and active CI actions of a CI
+    - Parameters: `sys_id`
+
+48. **check_ci_lifecycle_rule** - Check a rule without changing anything
+    - Parameters: `check` (`action_not_allowed`: `action_name`, `ci_class`, `ops_label`; `transition_not_allowed`: `ci_class`, `ops_label`, `transition_ops_label`; `actions_compatible`: `action_name`, `other_action_name`)
+
+49. **register_ci_lifecycle_operator** - Register the authenticated user as operator, returns `requestor_id` (write)
+
+50. **set_ci_operational_state** - Set the operational state of CIs (write)
+    - Parameters: `sys_ids`, `ops_label` (e.g. `Repair in Progress`), `requestor_id`, `old_ops_labels` (only if all CIs are in one of these states)
+
+51. **set_ci_action** - Add a CI action such as `Patching` (write)
+    - Parameters: `sys_ids`, `action_name`, `requestor_id`, `lease_time` (`HH:MM:SS`), `old_action_names`
+
+52. **remove_ci_action** - Remove a CI action (write)
+    - Parameters: `sys_ids`, `action_name`, `requestor_id`
+
+### Application Services (SG Services API, `/api/sn_service_graph/sg_services/app_service`)
+
+Module `app_service_tools.py`. Verified live after installing the plugin (register, find, populate via `service_hierarchy`, ACTIVATE, RETIRE). Without the plugin the API returns `Requested URI does not represent any resource`; the tools then add a plugin hint. Requires the plugin *CMDB Application API and CLI* (`sn_service_graph`). `app_service_user` sees only Operational services, `app_service_admin` sees all. A service is identified by `sys_id` > `number` > IRE fields (e.g. `name`, `environment`, `version`); if a higher-ranked key is given, the platform ignores the others.
+
+53. **find_app_service** - Details and upstream relationships of a service
+    - Parameters: `service` (`sys_id`, `number` or `ire_fields`), `include_all_fields` (default `false`: key fields only; the record has ~150 fields)
+    - Not found: HTTP 400 `SGERROR014: Could not locate record with the given details`.
+
+54. **register_app_service** - Create a service (write); status `Insert` or `No action` if it exists (live: `INSERT` in upper case)
+    - Parameters: `name`, `ire_fields`, `number`, `tags` (`[{key, value}]`), `relationships` (by type, max. 25 in total)
+    - Relationship type keys per API reference: `business_app`, `business_service_offering`, `parent_app_service`, `technical_service_offering`. The reference's own example uses `business_application`, so the keys are passed through unchanged.
+
+55. **populate_app_service** - Fill a service with CIs (write)
+    - **`service_relations` takes CI sys_ids, not names** (confirmed live: names fail with `SGERROR501: Unknown Error`, although the API reference says "Name of a child CI"). Entry point: `{"parent": "", "child": "<sys_id>"}`. After populating, the service was reclassified to `cmdb_ci_service_discovered` and has a *Depends on* relationship to the entry point.
+    - Parameters: `service`, `population_type` (`cmdb_group` needs `group_id`, `service_hierarchy` needs `service_relations`, `tag_list` needs `tags`, `tag_based_service_family` needs `service_candidate`, `dynamic_service`), `levels` (default from `svc.manual.convert.levels.default_value`, else 3)
+
+56. **set_app_service_state** - Lifecycle state (write)
+    - Parameters: `service`, `state` (`ACTIVATE` = Operational/In Use/Operational, `DEACTIVATE` = Design/Build/Non-Operational, `RETIRE` = End Of Life/Retired/Retired)
+
+Source for all endpoints above: ServiceNow API Reference (Brazil). The request formats were taken from the reference. Verified live: CMDB Instance API (read, add relation), CMDB Meta API, IRE (simulate and commit), IRE payload tables (empty but readable), `discovery_device_history`, CI Lifecycle read/check/operator registration and the error path of its write endpoints. SG Services API (register, find, populate, state). Not verified live: successful CI Lifecycle writes (not configured on the test instance). Also verified live: `delete_cmdb_ci_relation` refuses the dependent *Runs on* relationship of an application and deletes a non-dependent *Depends on* relationship.
+
+### Event Management, Import Sets and Agent Client Collector
+
+Module `itom_ingest_tools.py`. Source: ITOM documentation (Australia/Brazil) and API Reference (Brazil); not yet verified against a live instance.
+
+57. **send_events** - Send events to Event Management (`POST /api/global/em/jsonv2`, role `evt_mgmt_integration`) (write)
+    - Parameters: `events` (`source`, `node`, `severity` 0-5 required; `type`, `resource`, `metric_name`, `event_class`, `description`, `message_key`, `time_of_event` in GMT, `resolution_state`, `additional_info` as object, sent as stringified JSON)
+    - This endpoint does not run business rules on `em_event`.
+
+58. **import_records** - Load rows into an import set staging table and transform them (Import Set API) (write)
+    - Parameters: `staging_table`, `records`, `multi_import_set_id`, `run_after`
+    - One row: synchronous, returns the result per transform map. Several rows: `insertMultiple`, asynchronous by default. All values are sent as strings.
+
+59. **list_acc_agents** - Agents with status (Up, Warning, Down, Restarting), data collection (incl. "Off (auto, high CPU)") and duplicates; `query` and `limit` go into the headers `X-Enc-Query`/`X-Limit` (max. 20000)
+60. **get_acc_agent** - One agent
+61. **restart_acc_agent** - Restart (only Linux with systemd and Windows) (write)
+62. **set_acc_data_collection** - Data collection on/off (write)
+63. **run_acc_discovery** - Discovery check for the agent's CIs
+    - Actions 61-63 need an agent in state Up/Alive. Roles: `agent_client_collector_admin`, read also `agent_client_collector_user`.
+
+`aggregate_records` (Platform REST API tools) is also part of the `itom` package.
+
 ## Example Usage with Claude
 
 - "Search the CMDB for configuration items with 'sql' in the name"
