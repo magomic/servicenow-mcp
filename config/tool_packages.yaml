@@ -173,6 +173,8 @@ platform_developer:
   - get_acl
   - create_acl
   - update_acl
+  # Audit (sys_audit, read-only)
+  - get_audit_history
 
 agile_management:
   # Story Management
@@ -281,6 +283,8 @@ itom:
   - restart_acc_agent
   - set_acc_data_collection
   - run_acc_discovery
+  # Audit (sys_audit, read-only)
+  - get_audit_history
 
 system_administrator:
   # User Management
@@ -319,6 +323,8 @@ system_administrator:
   - get_acl
   - create_acl
   - update_acl
+  # Audit (sys_audit, read-only)
+  - get_audit_history
 
 full:
   # Incident Management
@@ -552,3 +558,5 @@ full:
   - get_acl
   - create_acl
   - update_acl
+  # Audit (sys_audit, read-only)
+  - get_audit_history

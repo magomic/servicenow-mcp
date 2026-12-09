@@ -279,6 +279,10 @@ Read, create and modify (no delete) via the Table API. Module `schema_tools.py`.
 4. **list_field_labels** / **create_field_label** / **update_field_label** - Labels, plurals, hints and help per language in `sys_documentation` (empty element = label of the table)
 5. **list_acls** / **get_acl** / **create_acl** / **update_acl** - ACLs in `sys_security_acl` incl. roles (`sys_security_acl_role`). New ACLs are inactive unless `active=true`; roles can be added but not removed. Writing needs the elevated role `security_admin`
 
+#### Audit Tool
+
+1. **get_audit_history** - Field changes from `sys_audit` for a record (sys_id or number) or a time window: user, time (UTC), field, old and new value; grouped per update by default. Read-only. Requires `record` or `since` because `sys_audit` is very large. Reference values are sys_ids. Role `audit_viewer` or `admin`
+
 #### Business Rule Management Tools
 
 1. **list_business_rules** - List business rules (`sys_script`), filterable by table, active, when, name or script text

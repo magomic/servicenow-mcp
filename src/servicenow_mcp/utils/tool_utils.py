@@ -597,6 +597,10 @@ from servicenow_mcp.tools.schema_tools import (
 from servicenow_mcp.tools.schema_tools import (
     update_acl as update_acl_tool,
 )
+from servicenow_mcp.tools.audit_tools import GetAuditHistoryParams
+from servicenow_mcp.tools.audit_tools import (
+    get_audit_history as get_audit_history_tool,
+)
 from servicenow_mcp.tools.business_rule_tools import (
     CreateBusinessRuleParams,
     GetBusinessRuleParams,
@@ -1954,6 +1958,14 @@ def get_tool_definitions(
             UpdateAclParams,
             str,
             "Modify an ACL or add roles (sys_security_acl); needs elevated security_admin",
+            "json_dict",
+        ),
+        # Audit (sys_audit, read-only)
+        "get_audit_history": (
+            get_audit_history_tool,
+            GetAuditHistoryParams,
+            str,
+            "Read field changes from sys_audit for a record or time window (who changed what, old/new value; read-only)",
             "json_dict",
         ),
         # Business Rule Tools (sys_script)
