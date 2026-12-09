@@ -598,6 +598,10 @@ from servicenow_mcp.tools.schema_tools import (
     update_acl as update_acl_tool,
 )
 from servicenow_mcp.tools.audit_tools import GetAuditHistoryParams
+from servicenow_mcp.tools.script_runner_tools import RunBackgroundScriptParams
+from servicenow_mcp.tools.script_runner_tools import (
+    run_background_script as run_background_script_tool,
+)
 from servicenow_mcp.tools.audit_tools import (
     get_audit_history as get_audit_history_tool,
 )
@@ -1966,6 +1970,15 @@ def get_tool_definitions(
             GetAuditHistoryParams,
             str,
             "Read field changes from sys_audit for a record or time window (who changed what, old/new value; read-only)",
+            "json_dict",
+        ),
+        # Background scripts (custom Scripted REST API 'MCP Script Runner')
+        "run_background_script": (
+            run_background_script_tool,
+            RunBackgroundScriptParams,
+            str,
+            "Run a server-side background script via the MCP Script Runner endpoint (needs confirm=true "
+            "after user approval; output via log(), result via return)",
             "json_dict",
         ),
         # Business Rule Tools (sys_script)

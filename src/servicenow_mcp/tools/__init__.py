@@ -162,6 +162,7 @@ from servicenow_mcp.tools.schema_tools import (
     update_schema_attribute,
 )
 from servicenow_mcp.tools.audit_tools import get_audit_history
+from servicenow_mcp.tools.script_runner_tools import run_background_script
 from servicenow_mcp.tools.business_rule_tools import (
     create_business_rule,
     get_business_rule,
@@ -422,6 +423,7 @@ __all__ = [
     "create_acl",
     "update_acl",
     "get_audit_history",
+    "run_background_script",
     "list_business_rules",
     "get_business_rule",
     "create_business_rule",

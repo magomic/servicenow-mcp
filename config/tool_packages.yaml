@@ -325,6 +325,8 @@ system_administrator:
   - update_acl
   # Audit (sys_audit, read-only)
   - get_audit_history
+  # Background scripts (needs the MCP Script Runner endpoint on the instance)
+  - run_background_script
 
 full:
   # Incident Management
@@ -560,3 +562,5 @@ full:
   - update_acl
   # Audit (sys_audit, read-only)
   - get_audit_history
+  # Background scripts (needs the MCP Script Runner endpoint on the instance)
+  - run_background_script
