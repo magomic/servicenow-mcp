@@ -153,6 +153,17 @@ platform_developer:
   - create_atf_test
   - update_atf_test
   - list_atf_test_results
+  - list_atf_test_suites
+  - get_atf_test_suite
+  - create_atf_test_suite
+  - update_atf_test_suite
+  - add_atf_test_to_suite
+  - remove_atf_test_from_suite
+  - list_atf_suite_results
+  - get_atf_test_result
+  - list_atf_test_runners
+  - list_atf_step_configs
+  - list_atf_schedules
   - get_cicd_progress
   - run_instance_scan
   - get_instance_scan_result
@@ -539,6 +550,17 @@ full:
   - create_atf_test
   - update_atf_test
   - list_atf_test_results
+  - list_atf_test_suites
+  - get_atf_test_suite
+  - create_atf_test_suite
+  - update_atf_test_suite
+  - add_atf_test_to_suite
+  - remove_atf_test_from_suite
+  - list_atf_suite_results
+  - get_atf_test_result
+  - list_atf_test_runners
+  - list_atf_step_configs
+  - list_atf_schedules
   - get_cicd_progress
   - run_instance_scan
   - get_instance_scan_result

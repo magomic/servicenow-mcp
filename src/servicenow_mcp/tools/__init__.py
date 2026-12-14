@@ -163,6 +163,19 @@ from servicenow_mcp.tools.schema_tools import (
 )
 from servicenow_mcp.tools.audit_tools import get_audit_history
 from servicenow_mcp.tools.script_runner_tools import run_background_script
+from servicenow_mcp.tools.atf_suite_tools import (
+    list_atf_test_suites,
+    get_atf_test_suite,
+    create_atf_test_suite,
+    update_atf_test_suite,
+    add_atf_test_to_suite,
+    remove_atf_test_from_suite,
+    list_atf_suite_results,
+    get_atf_test_result,
+    list_atf_test_runners,
+    list_atf_step_configs,
+    list_atf_schedules,
+)
 from servicenow_mcp.tools.atf_test_tools import (
     list_atf_tests,
     get_atf_test,
@@ -404,6 +417,17 @@ __all__ = [
     "create_atf_test",
     "update_atf_test",
     "list_atf_test_results",
+    "list_atf_test_suites",
+    "get_atf_test_suite",
+    "create_atf_test_suite",
+    "update_atf_test_suite",
+    "add_atf_test_to_suite",
+    "remove_atf_test_from_suite",
+    "list_atf_suite_results",
+    "get_atf_test_result",
+    "list_atf_test_runners",
+    "list_atf_step_configs",
+    "list_atf_schedules",
     "get_cicd_progress",
     "run_instance_scan",
     "get_instance_scan_result",

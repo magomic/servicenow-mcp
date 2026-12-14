@@ -273,6 +273,12 @@ The default `config/tool_packages.yaml` includes the following role-based packag
 2. **get_atf_test** - One test by sys_id or name, incl. steps (`sys_atf_step`), suites and recent results
 3. **create_atf_test** / **update_atf_test** - Create or change the test record. Steps are read-only here, because step inputs are variables (`glide_var`) that the Table API cannot write reliably; build steps in the ATF test designer
 4. **list_atf_test_results** - Check results (`sys_atf_test_result`) by test, status or time. A single test cannot be run via REST; run it through a suite (`run_atf_suite`)
+5. **list_atf_test_suites** / **get_atf_test_suite** / **create_atf_test_suite** / **update_atf_test_suite** - Suites (`sys_atf_test_suite`) incl. tests in execution order, child suites, schedules and recent results
+6. **add_atf_test_to_suite** / **remove_atf_test_from_suite** - Suite membership (`sys_atf_test_suite_test`); removing deletes only the membership
+7. **list_atf_suite_results** / **get_atf_test_result** - Suite results (`sys_atf_test_suite_result`) and one test result with step results (`sys_atf_test_result_step`) and test log (`sys_atf_test_result_item`)
+8. **list_atf_test_runners** - Client test runners (`sys_atf_agent`); tests with UI steps wait until a runner is online
+9. **list_atf_step_configs** - Available step types (`sys_atf_step_config`)
+10. **list_atf_schedules** - Suite schedules (`sys_atf_schedule`, `sys_atf_schedule_run`), read-only because an active schedule starts runs
 
 Verified live (2026-12-03): aggregate, attachments (list, read, upload, rename), role inheritance, property read, change models/templates, standard change, conflict check, schedule windows, catalog item details, business rules (list, get, create, update), point Instance Scan. Not verified: `search_knowledge`, `send_events` and the ACC tools (plugins not installed on the test instance), ATF runs (`sn_atf.runner.enabled` is false there), ordering, update set transfer, setting properties, `import_records` with a real staging table. Note: windows from `find_change_window` are in the API user's time zone, dates passed to `create_standard_change` are UTC.
 
