@@ -148,6 +148,11 @@ platform_developer:
   - run_atf_suite
   - get_atf_suite_result
   - get_atf_code_coverage
+  - list_atf_tests
+  - get_atf_test
+  - create_atf_test
+  - update_atf_test
+  - list_atf_test_results
   - get_cicd_progress
   - run_instance_scan
   - get_instance_scan_result
@@ -529,6 +534,11 @@ full:
   - run_atf_suite
   - get_atf_suite_result
   - get_atf_code_coverage
+  - list_atf_tests
+  - get_atf_test
+  - create_atf_test
+  - update_atf_test
+  - list_atf_test_results
   - get_cicd_progress
   - run_instance_scan
   - get_instance_scan_result

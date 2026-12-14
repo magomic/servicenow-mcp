@@ -163,6 +163,13 @@ from servicenow_mcp.tools.schema_tools import (
 )
 from servicenow_mcp.tools.audit_tools import get_audit_history
 from servicenow_mcp.tools.script_runner_tools import run_background_script
+from servicenow_mcp.tools.atf_test_tools import (
+    list_atf_tests,
+    get_atf_test,
+    create_atf_test,
+    update_atf_test,
+    list_atf_test_results,
+)
 from servicenow_mcp.tools.business_rule_tools import (
     create_business_rule,
     get_business_rule,
@@ -392,6 +399,11 @@ __all__ = [
     "run_atf_suite",
     "get_atf_suite_result",
     "get_atf_code_coverage",
+    "list_atf_tests",
+    "get_atf_test",
+    "create_atf_test",
+    "update_atf_test",
+    "list_atf_test_results",
     "get_cicd_progress",
     "run_instance_scan",
     "get_instance_scan_result",

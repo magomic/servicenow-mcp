@@ -599,6 +599,18 @@ from servicenow_mcp.tools.schema_tools import (
 )
 from servicenow_mcp.tools.audit_tools import GetAuditHistoryParams
 from servicenow_mcp.tools.script_runner_tools import RunBackgroundScriptParams
+from servicenow_mcp.tools.atf_test_tools import (
+    ListAtfTestsParams,
+    GetAtfTestParams,
+    CreateAtfTestParams,
+    UpdateAtfTestParams,
+    ListAtfTestResultsParams,
+    list_atf_tests as list_atf_tests_tool,
+    get_atf_test as get_atf_test_tool,
+    create_atf_test as create_atf_test_tool,
+    update_atf_test as update_atf_test_tool,
+    list_atf_test_results as list_atf_test_results_tool,
+)
 from servicenow_mcp.tools.script_runner_tools import (
     run_background_script as run_background_script_tool,
 )
@@ -1751,6 +1763,42 @@ def get_tool_definitions(
             GetAtfCodeCoverageParams,
             str,
             "Code coverage of ATF test or suite runs",
+            "json_dict",
+        ),
+        # ATF tests (sys_atf_test, sys_atf_step, sys_atf_test_result)
+        "list_atf_tests": (
+            list_atf_tests_tool,
+            ListAtfTestsParams,
+            str,
+            "List ATF tests (sys_atf_test), filterable by name, active flag or suite",
+            "json_dict",
+        ),
+        "get_atf_test": (
+            get_atf_test_tool,
+            GetAtfTestParams,
+            str,
+            "Get one ATF test by sys_id or name, incl. steps (sys_atf_step), suites and recent results",
+            "json_dict",
+        ),
+        "create_atf_test": (
+            create_atf_test_tool,
+            CreateAtfTestParams,
+            str,
+            "Create an ATF test record (steps are added in the ATF test designer)",
+            "json_dict",
+        ),
+        "update_atf_test": (
+            update_atf_test_tool,
+            UpdateAtfTestParams,
+            str,
+            "Update an ATF test (name, description, active, fail_on_server_error, further fields)",
+            "json_dict",
+        ),
+        "list_atf_test_results": (
+            list_atf_test_results_tool,
+            ListAtfTestResultsParams,
+            str,
+            "Check ATF test results (sys_atf_test_result) by test, status or time, newest first",
             "json_dict",
         ),
         "get_cicd_progress": (
