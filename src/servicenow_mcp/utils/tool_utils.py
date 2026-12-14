@@ -599,6 +599,22 @@ from servicenow_mcp.tools.schema_tools import (
 )
 from servicenow_mcp.tools.audit_tools import GetAuditHistoryParams
 from servicenow_mcp.tools.script_runner_tools import RunBackgroundScriptParams
+from servicenow_mcp.tools.update_xml_tools import (
+    ListUpdateXmlParams,
+    list_update_xml as list_update_xml_tool,
+)
+from servicenow_mcp.tools.fix_script_tools import (
+    ListFixScriptsParams,
+    GetFixScriptParams,
+    CreateFixScriptParams,
+    UpdateFixScriptParams,
+    DeleteFixScriptParams,
+    list_fix_scripts as list_fix_scripts_tool,
+    get_fix_script as get_fix_script_tool,
+    create_fix_script as create_fix_script_tool,
+    update_fix_script as update_fix_script_tool,
+    delete_fix_script as delete_fix_script_tool,
+)
 from servicenow_mcp.tools.atf_suite_tools import (
     ListAtfTestSuitesParams,
     GetAtfTestSuiteParams,
@@ -2120,6 +2136,49 @@ def get_tool_definitions(
             GetAuditHistoryParams,
             str,
             "Read field changes from sys_audit for a record or time window (who changed what, old/new value; read-only)",
+            "json_dict",
+        ),
+        # Customer updates (sys_update_xml, read-only) and fix scripts (sys_script_fix)
+        "list_update_xml": (
+            list_update_xml_tool,
+            ListUpdateXmlParams,
+            str,
+            "Read customer updates (sys_update_xml) by update set, name, type, table, user or time; optional XML payload",
+            "json_dict",
+        ),
+        "list_fix_scripts": (
+            list_fix_scripts_tool,
+            ListFixScriptsParams,
+            str,
+            "List fix scripts (sys_script_fix) by name, script text or scope, without the script body",
+            "json_dict",
+        ),
+        "get_fix_script": (
+            get_fix_script_tool,
+            GetFixScriptParams,
+            str,
+            "Get one fix script by sys_id or name, incl. script",
+            "json_dict",
+        ),
+        "create_fix_script": (
+            create_fix_script_tool,
+            CreateFixScriptParams,
+            str,
+            "Create a fix script (it is not executed)",
+            "json_dict",
+        ),
+        "update_fix_script": (
+            update_fix_script_tool,
+            UpdateFixScriptParams,
+            str,
+            "Update a fix script (name, script, description, flags; it is not executed)",
+            "json_dict",
+        ),
+        "delete_fix_script": (
+            delete_fix_script_tool,
+            DeleteFixScriptParams,
+            str,
+            "Delete a fix script; requires confirm=true, cannot be undone",
             "json_dict",
         ),
         # Background scripts (custom Scripted REST API 'MCP Script Runner')

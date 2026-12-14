@@ -296,6 +296,13 @@ Read, create and modify (no delete) via the Table API. Module `schema_tools.py`.
 
 1. **get_audit_history** - Field changes from `sys_audit` for a record (sys_id or number) or a time window: user, time (UTC), field, old and new value; grouped per update by default. Read-only. Requires `record` or `since` because `sys_audit` is very large. Reference values are sys_ids. Role `audit_viewer` or `admin`
 
+#### Customer Update and Fix Script Tools
+
+1. **list_update_xml** - Read customer updates (`sys_update_xml`) by update set, update name, target name, type, table, action, user or time; the XML payload only on request (truncated). Read-only
+2. **list_fix_scripts** / **get_fix_script** - Fix scripts (`sys_script_fix`); the list omits the script body
+3. **create_fix_script** / **update_fix_script** - Create or change a fix script. Nothing is executed; changes are captured in the API user's current update set
+4. **delete_fix_script** - Delete a fix script; requires `confirm=true` because it cannot be undone
+
 #### Background Script Tool
 
 1. **run_background_script** - Runs server-side JavaScript like "Scripts - Background". ServiceNow has no REST API for that, so the tool calls a custom Scripted REST API in the Global scope (`POST /api/<namespace>/mcp_script/run`, body `{"script": "..."}`), protected by the role `u_mcp_script_runner` and the kill switch property `u_mcp.script_runner.enabled`. Output via `log(...)` in the script, return value via a top-level `return`. Executes only with `confirm=true`. Endpoint path: parameter `api_path`, else env `SERVICENOW_SCRIPT_RUNNER_PATH` (required, no built-in default). The script runs with the integration user's rights; use on development instances only

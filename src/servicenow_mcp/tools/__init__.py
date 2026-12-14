@@ -163,6 +163,16 @@ from servicenow_mcp.tools.schema_tools import (
 )
 from servicenow_mcp.tools.audit_tools import get_audit_history
 from servicenow_mcp.tools.script_runner_tools import run_background_script
+from servicenow_mcp.tools.update_xml_tools import (
+    list_update_xml,
+)
+from servicenow_mcp.tools.fix_script_tools import (
+    list_fix_scripts,
+    get_fix_script,
+    create_fix_script,
+    update_fix_script,
+    delete_fix_script,
+)
 from servicenow_mcp.tools.atf_suite_tools import (
     list_atf_test_suites,
     get_atf_test_suite,
@@ -460,6 +470,12 @@ __all__ = [
     "update_acl",
     "get_audit_history",
     "run_background_script",
+    "list_update_xml",
+    "list_fix_scripts",
+    "get_fix_script",
+    "create_fix_script",
+    "update_fix_script",
+    "delete_fix_script",
     "list_business_rules",
     "get_business_rule",
     "create_business_rule",

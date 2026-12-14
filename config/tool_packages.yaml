@@ -191,6 +191,13 @@ platform_developer:
   - update_acl
   # Audit (sys_audit, read-only)
   - get_audit_history
+  # Customer updates (read-only) and fix scripts
+  - list_update_xml
+  - list_fix_scripts
+  - get_fix_script
+  - create_fix_script
+  - update_fix_script
+  - delete_fix_script
 
 agile_management:
   # Story Management
@@ -341,6 +348,13 @@ system_administrator:
   - update_acl
   # Audit (sys_audit, read-only)
   - get_audit_history
+  # Customer updates (read-only) and fix scripts
+  - list_update_xml
+  - list_fix_scripts
+  - get_fix_script
+  - create_fix_script
+  - update_fix_script
+  - delete_fix_script
   # Background scripts (needs the MCP Script Runner endpoint on the instance)
   - run_background_script
 
@@ -594,5 +608,12 @@ full:
   - update_acl
   # Audit (sys_audit, read-only)
   - get_audit_history
+  # Customer updates (read-only) and fix scripts
+  - list_update_xml
+  - list_fix_scripts
+  - get_fix_script
+  - create_fix_script
+  - update_fix_script
+  - delete_fix_script
   # Background scripts (needs the MCP Script Runner endpoint on the instance)
   - run_background_script
